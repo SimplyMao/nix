@@ -159,7 +159,7 @@
               Mod+Y { spawn "foot" "-e" "yazi"; }
               Mod+E { spawn "nautilus"; }
               Mod+B { spawn "helium"; }
-              Mod+W { spawn "theme"; }
+              Mod+W { spawn "qs" "ipc" "call" "launcher" "wallpapers"; }
               Mod+S { screenshot show-pointer=false; }
               Mod+O repeat=false { toggle-overview; }
               Mod+Alt+S { show-hotkey-overlay; }

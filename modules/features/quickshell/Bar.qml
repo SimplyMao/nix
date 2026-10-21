@@ -57,7 +57,7 @@ PanelWindow {
     width: Math.min(implicitWidth, parent.width - 2 * (Math.max(left.width, right.width) + 40))
     elide: Text.ElideRight
     horizontalAlignment: Text.AlignHCenter
-    text: bar.searching ? "Commands active" : track || "maoOS"
+    text: bar.searching ? (Launcher.mode === "wallpapers" ? "Wallpaper select" : "Commands active") : track || "maoOS"
     font.capitalization: bar.searching || track ? Font.AllUppercase : Font.MixedCase
   }
 

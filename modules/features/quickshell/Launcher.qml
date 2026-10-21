@@ -10,12 +10,28 @@ Singleton {
   property bool open: false
   // Output name of the screen that was focused when the search opened.
   property string screen: ""
+  // What the search lists: "apps" or "wallpapers".
+  property string mode: "apps"
+  property list<string> wallpapers: []
 
-  function toggle() {
-    if (open)
+  function toggle(mode) {
+    if (open && root.mode === mode) {
       open = false;
-    else
-      focusedOutput.running = true;
+      return;
+    }
+    root.mode = mode;
+    // Rescanned on every open so newly added wallpapers show up.
+    if (mode === "wallpapers")
+      wallpaperList.running = true;
+    focusedOutput.running = true;
+  }
+
+  Process {
+    id: wallpaperList
+    command: ["sh", "-c", 'find -L "${WALLPAPER_DIR:-$HOME/nix/walls}" -maxdepth 1 -type f | sort']
+    stdout: StdioCollector {
+      onStreamFinished: root.wallpapers = text.split("\n").filter(path => path)
+    }
   }
 
   Process {
@@ -33,7 +49,11 @@ Singleton {
     target: "launcher"
 
     function toggle(): void {
-      root.toggle();
+      root.toggle("apps");
+    }
+
+    function wallpapers(): void {
+      root.toggle("wallpapers");
     }
   }
 }

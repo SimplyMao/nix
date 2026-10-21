@@ -6,8 +6,15 @@ Rectangle {
 
   property int selected: 0
 
-  readonly property list<DesktopEntry> results: {
+  // Each result is { name, run }, so apps and wallpapers share the same list.
+  readonly property var results: {
     const query = input.text.trim().toLowerCase();
+
+    if (Launcher.mode === "wallpapers")
+      return Launcher.wallpapers
+        .map(path => ({ name: path.split("/").pop(), run: () => Quickshell.execDetached(["theme", path]) }))
+        .filter(item => item.name.toLowerCase().includes(query));
+
     if (!query) return [];
 
     // Lower is better: name prefix, then anywhere in the name, then the other fields.
@@ -25,12 +32,12 @@ Rectangle {
       .filter(match => match.rank >= 0)
       .sort((a, b) => a.rank - b.rank || a.entry.name.localeCompare(b.entry.name))
       .slice(0, 20)
-      .map(match => match.entry);
+      .map(match => ({ name: match.entry.name, run: () => match.entry.execute() }));
   }
 
-  function launch(entry) {
-    if (!entry) return;
-    entry.execute();
+  function launch(item) {
+    if (!item) return;
+    item.run();
     Launcher.open = false;
   }
 
@@ -71,7 +78,7 @@ Rectangle {
 
     Label {
       visible: !input.text
-      text: "command"
+      text: Launcher.mode === "wallpapers" ? "wallpaper" : "command"
       opacity: 0.4
       font.capitalization: Font.MixedCase
     }
@@ -104,7 +111,7 @@ Rectangle {
     onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
 
     delegate: BarButton {
-      required property DesktopEntry modelData
+      required property var modelData
       required property int index
 
       anchors.verticalCenter: parent?.verticalCenter
