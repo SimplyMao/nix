@@ -16,7 +16,6 @@ modules/
 │   ├── bash.nix                  # shell env & prompt
 │   ├── colors.nix                # `theme` script + runtime matugen templates
 │   ├── foot.nix                  # foot terminal wrapped via nix-wrapper-modules
-│   ├── fuzzel.nix                # fuzzel launcher wrapped via nix-wrapper-modules
 │   ├── git.nix                   # git identity
 │   ├── gtk.nix                   # adw-gtk3 + generated gtk.css
 │   ├── keyd.nix                  # caps lock = esc on tap, super on hold
@@ -85,7 +84,7 @@ The niri keyboard layout (`xkb`) in `modules/features/niri.nix` is `se`.
 
 Press `Mod+W` (or run `theme`) to pick a wallpaper from `~/nix/walls` (override with `$WALLPAPER_DIR`),
 or run `theme /path/to/image`. [matugen](https://github.com/InioX/matugen) generates a Material You
-scheme from it at runtime, and niri, foot, fuzzel, mako, quickshell, GTK and neovim pick it up
+scheme from it at runtime, and niri, foot, mako, quickshell, GTK and neovim pick it up
 without a rebuild. Apps add their colors as `matugen.templates` (see `modules/features/colors.nix`).
 
 ### Rebuild your system

@@ -96,12 +96,9 @@
         runtimeInputs = with pkgs; [
           matugen
           coreutils
-          findutils
-          gnused
         ];
         text = ''
           state=${themeDir}
-          walls=''${WALLPAPER_DIR:-$HOME/nix/walls}
           restore=
 
           case "''${1-}" in
@@ -112,8 +109,8 @@
               [ -f "$wall" ] || wall=${cfg.defaultWallpaper}
               ;;
             "")
-              pick=$(find -L "$walls" -maxdepth 1 -type f | sort | sed "s|^$walls/||" | fuzzel --dmenu -p "Wallpaper │ ") || exit 0
-              wall=$walls/$pick
+              # The bar's wallpaper picker calls back into `theme <path>`.
+              exec qs ipc call launcher wallpapers
               ;;
             *)
               wall=$(realpath "$1")

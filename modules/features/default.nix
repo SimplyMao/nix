@@ -4,7 +4,6 @@
     let
       modules = with self.nixosModules; [
         packages
-        fuzzel
         colors
         theme
         niri
