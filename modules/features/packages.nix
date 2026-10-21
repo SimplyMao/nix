@@ -1,6 +1,6 @@
-{inputs, ...}: {
-  flake.nixosModules.packages = {pkgs, ...}: {
-    nixpkgs.overlays = [inputs.helium.overlays.default];
+{ inputs, ... }: {
+  flake.nixosModules.packages = { pkgs, ... }: {
+    nixpkgs.overlays = [ inputs.helium.overlays.default ];
 
     programs.gamemode.enable = true;
     programs.steam.enable = true;

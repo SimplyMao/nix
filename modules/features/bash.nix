@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.bash = {...}: {
+{ ... }: {
+  flake.nixosModules.bash = { ... }: {
     environment = {
       localBinInPath = true;
       variables = {

@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.hardware = {...}: {
+{ ... }: {
+  flake.nixosModules.hardware = { ... }: {
     hardware = {
       enableRedistributableFirmware = true;
       amdgpu = {

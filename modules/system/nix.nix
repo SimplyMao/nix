@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.nix = {...}: {
+{ ... }: {
+  flake.nixosModules.nix = { ... }: {
     system.stateVersion = "26.05";
     documentation.nixos.enable = false;
 
