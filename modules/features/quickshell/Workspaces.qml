@@ -14,26 +14,14 @@ Row {
   Repeater {
     model: root.windowsets
 
-    MouseArea {
+    BarButton {
       required property Windowset modelData
       required property int index
 
-      width: root.height
-      height: root.height
+      label: `${index + 1}`
+      active: modelData.active || modelData.urgent
+      color: modelData.urgent ? (Theme.wallpaperLight ? Theme.onError : Theme.error) : Theme.barText
       onClicked: modelData.activate()
-
-      Rectangle {
-        anchors.fill: parent
-        color: parent.modelData.urgent ? Theme.error : parent.modelData.active ? Theme.primary : "transparent"
-      }
-
-      Text {
-        anchors.centerIn: parent
-        text: parent.index + 1
-        color: parent.modelData.urgent ? Theme.onError : parent.modelData.active ? Theme.onPrimary : Theme.onSurfaceVariant
-        font.family: Theme.fontFamily
-        font.pixelSize: 15
-      }
     }
   }
 }

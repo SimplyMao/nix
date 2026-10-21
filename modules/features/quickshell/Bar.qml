@@ -1,43 +1,90 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 
 PanelWindow {
   id: bar
 
   required property ShellScreen modelData
+  readonly property bool searching: Launcher.open && Launcher.screen === modelData.name
 
   screen: modelData
-  implicitHeight: 25
-  color: Theme.surface
+  implicitHeight: 34
+  color: "transparent"
+  WlrLayershell.keyboardFocus: searching ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+
+  WallpaperTone {}
 
   anchors {
-    bottom: true
+    top: true
     left: true
     right: true
   }
 
-  Workspaces {
-    screen: bar.modelData
+  Row {
+    id: left
     anchors.left: parent.left
-    height: parent.height
-  }
-
-  Text {
-    anchors.centerIn: parent
-    text: Qt.formatDateTime(clock.date, "HH:mm")
-    color: Theme.onSurface
-    font.family: Theme.fontFamily
-    font.pixelSize: 15
-
-    SystemClock {
-      id: clock
-      precision: SystemClock.Minutes
-    }
-  }
-
-  Tray {
-    anchors.right: parent.right
-    anchors.rightMargin: 8
+    // Lines up with niri's 20px struts, where the window focus ring sits.
+    anchors.leftMargin: 19
     anchors.verticalCenter: parent.verticalCenter
+    spacing: 16
+
+    Divider {}
+    Media {
+      id: media
+      visible: !bar.searching
+    }
+    Loader {
+      active: bar.searching
+      visible: active
+      width: media.implicitWidth
+      height: media.implicitHeight
+      sourceComponent: Component {
+        Search {}
+      }
+    }
+    Divider {}
+  }
+
+  Label {
+    readonly property var player: media.player
+    readonly property string track: player?.trackTitle
+      ? [player.trackArtist, player.trackTitle].filter(s => s).join(" - ")
+      : ""
+
+    anchors.centerIn: parent
+    // Stay clear of whichever side is wider so the text never overlaps.
+    width: Math.min(implicitWidth, parent.width - 2 * (Math.max(left.width, right.width) + 40))
+    elide: Text.ElideRight
+    horizontalAlignment: Text.AlignHCenter
+    text: bar.searching ? "Commands active" : track || "maoOS"
+    font.capitalization: bar.searching || track ? Font.AllUppercase : Font.MixedCase
+  }
+
+  Row {
+    id: right
+    anchors.right: parent.right
+    anchors.rightMargin: 19
+    anchors.verticalCenter: parent.verticalCenter
+    spacing: 24
+
+    Divider {}
+    Tray {
+      anchors.verticalCenter: parent.verticalCenter
+    }
+    Workspaces {
+      screen: bar.modelData
+      anchors.verticalCenter: parent.verticalCenter
+    }
+    Label {
+      anchors.verticalCenter: parent.verticalCenter
+      text: `[ Time: ${Qt.formatDateTime(clock.date, "HH:mm")} ]`
+
+      SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
+      }
+    }
+    Divider {}
   }
 }

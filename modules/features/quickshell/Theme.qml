@@ -1,10 +1,15 @@
 pragma Singleton
 
+import QtQuick
 import Quickshell
 import Quickshell.Io
 
 Singleton {
-  readonly property string fontFamily: "Inter"
+  readonly property string fontFamily: "monospace"
+
+  // Set by WallpaperTone; picks bar text that stays readable on the wallpaper.
+  property bool wallpaperLight: false
+  readonly property color barText: wallpaperLight ? "#000000" : "#ffffff"
 
   readonly property alias surface: colors.surface
   readonly property alias surfaceContainerHighest: colors.surface_container_highest

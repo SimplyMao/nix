@@ -154,7 +154,7 @@
             }
 
             binds {
-              Mod+Space { spawn "fuzzel"; }
+              Mod+Space { spawn "qs" "ipc" "call" "launcher" "toggle"; }
               Mod+Return { spawn "foot"; }
               Mod+Y { spawn "foot" "-e" "yazi"; }
               Mod+E { spawn "nautilus"; }
