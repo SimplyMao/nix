@@ -29,12 +29,16 @@ PanelWindow {
     anchors.verticalCenter: parent.verticalCenter
     spacing: 16
 
-    Divider {}
+    Divider {
+      anchors.verticalCenter: parent.verticalCenter
+    }
     Media {
       id: media
+      anchors.verticalCenter: parent.verticalCenter
       visible: !bar.searching
     }
     Loader {
+      anchors.verticalCenter: parent.verticalCenter
       active: bar.searching
       visible: active
       width: media.implicitWidth
@@ -43,7 +47,9 @@ PanelWindow {
         Search {}
       }
     }
-    Divider {}
+    Divider {
+      anchors.verticalCenter: parent.verticalCenter
+    }
   }
 
   Label {
@@ -68,7 +74,9 @@ PanelWindow {
     anchors.verticalCenter: parent.verticalCenter
     spacing: 24
 
-    Divider {}
+    Divider {
+      anchors.verticalCenter: parent.verticalCenter
+    }
     Tray {
       anchors.verticalCenter: parent.verticalCenter
     }
@@ -85,6 +93,8 @@ PanelWindow {
         precision: SystemClock.Minutes
       }
     }
-    Divider {}
+    Divider {
+      anchors.verticalCenter: parent.verticalCenter
+    }
   }
 }

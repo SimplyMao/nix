@@ -6,7 +6,6 @@ Rectangle {
 
   property int selected: 0
 
-  // Each result is { name, run }, so apps and wallpapers share the same list.
   readonly property var results: {
     const query = input.text.trim().toLowerCase();
 
@@ -17,7 +16,6 @@ Rectangle {
 
     if (!query) return [];
 
-    // Lower is better: name prefix, then anywhere in the name, then the other fields.
     const rank = entry => {
       const name = entry.name.toLowerCase();
       if (name.startsWith(query)) return 0;
@@ -107,7 +105,6 @@ Rectangle {
     interactive: false
     model: root.results
     currentIndex: root.selected
-    // Keep the selected result in view as it moves past the edge.
     onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
 
     delegate: BarButton {
