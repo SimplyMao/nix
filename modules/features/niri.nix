@@ -68,6 +68,7 @@
               scale 1.25
               transform "normal"
               position x=1080 y=300
+              variable-refresh-rate on-demand=true
             }
 
             output "HDMI-A-1" {
@@ -78,7 +79,13 @@
             }
 
             layout {
-              gaps 6
+              gaps 0
+              struts {
+                left 20
+                right 20
+                top 5
+                bottom 10
+              }
               center-focused-column "never"
               always-center-single-column
               default-column-width { proportion 0.5; }
@@ -125,6 +132,10 @@
             screenshot-path "~/Downloads/Screenshot %Y-%m-%d %H-%M-%S.png"
 
             workspace "1"
+
+            window-rule {
+              variable-refresh-rate "fullscreen-only"
+            }
 
             window-rule {
               match is-floating=true
