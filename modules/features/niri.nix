@@ -83,7 +83,7 @@
               struts {
                 left 20
                 right 20
-                top 5
+                top 0
                 bottom 10
               }
               center-focused-column "never"
