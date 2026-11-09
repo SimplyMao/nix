@@ -4,8 +4,8 @@
     let
       modules = with self.nixosModules; [
         bootloader
-        networking
         hardware
+        network
         locale
         audio
         user
