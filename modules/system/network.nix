@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.networking = { ... }: {
+  flake.nixosModules.network = { ... }: {
     networking = {
       hostName = "nixos";
       firewall.enable = false;
