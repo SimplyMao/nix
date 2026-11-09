@@ -11,35 +11,38 @@ loaded automatically, except files starting with `_`.
 ```
 modules/
 ├── parts.nix                     # flake-parts systems
-├── features/
-│   ├── default.nix               # imports every feature module
-│   ├── bash.nix                  # shell env & prompt
-│   ├── colors.nix                # `theme` script + runtime matugen templates
-│   ├── foot.nix                  # foot terminal wrapped via nix-wrapper-modules
-│   ├── git.nix                   # git identity
-│   ├── gtk.nix                   # adw-gtk3 + generated gtk.css
-│   ├── keyd.nix                  # caps lock = esc on tap, super on hold
-│   ├── mako.nix                  # notifications wrapped via nix-wrapper-modules
-│   ├── neovim.nix                # neovim via nix-wrapper-modules (LSPs, treesitter toolchain)
-│   ├── nvim/                     # neovim config (vim.pack), symlinked to ~/.config/nvim
-│   ├── niri.nix                  # niri compositor, monitors, keybinds, wallpaper, ly & auth (oo7/soteria)
-│   ├── packages.nix              # system packages, gaming (steam, gamemode), nh
-│   ├── quickshell.nix            # quickshell bar wrapped via nix-wrapper-modules
-│   ├── quickshell/               # bar QML (workspaces, tray, theme)
-│   └── theme.nix                 # fonts and fontconfig settings
+├── hosts/
+│   └── mao/
+│       ├── default.nix           # nixosConfigurations.nixos: list of modules
+│       ├── system.nix            # `maoConfiguration`: hostname + hardware config
+│       └── _hardware-configuration.nix
+├── attrs/
+│   └── desktop/                  # `desktop`: core, niri, keyd, bash, git, nvim, claude-code + apps
 ├── system/
-│   ├── default.nix               # imports every system module
-│   ├── audio.nix                 # pipewire
-│   ├── bootloader.nix            # systemd-boot, plymouth, latest kernel
-│   ├── hardware.nix              # firmware, AMD graphics, zram, fstrim/fwupd
-│   ├── locale.nix                # timezone, locale, console keymap
-│   ├── networking.nix            # hostname, NetworkManager, DNS, firewall
-│   ├── nix.nix                   # nix settings, stateVersion, nix-ld, appimage
-│   └── user.nix                  # user account
-└── hosts/
-    └── mao/
-        ├── default.nix           # nixosConfigurations.nixos (features + system + hardware)
-        └── _hardware-configuration.nix
+│   ├── core/                     # `core`: base system every host gets
+│   │   ├── default.nix           # imports the modules below, stateVersion
+│   │   ├── audio.nix             # pipewire
+│   │   ├── bootloader.nix        # systemd-boot, plymouth, kernel
+│   │   ├── hardware.nix          # firmware, AMD graphics, zram, fstrim/fwupd
+│   │   ├── locale.nix            # timezone, locale, console keymap
+│   │   ├── network.nix           # NetworkManager, DNS, firewall
+│   │   ├── nix-settings.nix      # nix settings, nh, nix-ld; perSystem args (themeDir)
+│   │   └── user.nix              # user account
+│   └── theme/                    # `theme`: colors, fonts, gtk
+│       ├── colors.nix            # `theme` script + runtime matugen templates
+│       ├── fonts.nix             # fonts and fontconfig settings
+│       └── gtk.nix               # adw-gtk3 + generated gtk.css
+└── features/                     # one app per folder; wrappers are also flake packages
+    ├── bash/                     # shell env & prompt
+    ├── claude-code/              # claude-code CLI
+    ├── foot/                     # foot terminal (packages.foot)
+    ├── gaming/                   # steam, gamemode, faugus-launcher
+    ├── git/                      # git identity
+    ├── keyd/                     # caps lock = esc on tap, super on hold
+    ├── mako/                     # notifications (packages.mako)
+    ├── niri/                     # niri session (packages.niri); imports theme, bar, foot, mako
+    ├── nvim/                     # neovim (packages.nvim) + config, symlinked to ~/.config/nvim
+    └── quickshell/               # bar (packages.quickshell) + QML
 walls/
 └── ...                           # wallpapers
 ```
@@ -50,13 +53,13 @@ walls/
 
 The username `mao` appears in three places:
 
-- `modules/system/user.nix`: `users.users.mao`
-- `modules/features/colors.nix`: `themeDir`
-- `modules/features/git.nix`: your git name and email
+- `modules/system/core/user.nix`: `users.users.mao`
+- `modules/system/core/nix-settings.nix`: `themeDir`
+- `modules/features/git/default.nix`: your git name and email
 
 ### Set your hostname
 
-In `modules/system/networking.nix`, set `networking.hostName`, and rename
+In `modules/hosts/mao/system.nix`, set `networking.hostName`, and rename
 `nixosConfigurations.nixos` in `modules/hosts/mao/default.nix` to match. `nh` picks the
 configuration by hostname.
 
@@ -67,25 +70,25 @@ so import-tree doesn't load it as a flake module.
 
 ### Drivers for your hardware
 
-In `modules/system/hardware.nix`, adjust the hardware-specific settings
+In `modules/system/core/hardware.nix`, adjust the hardware-specific settings
 (e.g., AMD/Intel/Nvidia graphics).
 
 ### Monitors
 
-The `output` blocks in `modules/features/niri.nix` are set up for my two monitors. Change
+The `output` blocks in `modules/features/niri/default.nix` are set up for my two monitors. Change
 them to match yours (`niri msg outputs` lists them).
 
 ### Locale & keyboard
 
-`modules/system/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
-The niri keyboard layout (`xkb`) in `modules/features/niri.nix` is `se`.
+`modules/system/core/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
+The niri keyboard layout (`xkb`) in `modules/features/niri/default.nix` is `se`.
 
 ### Wallpaper & colors
 
 Press `Mod+W` (or run `theme`) to pick a wallpaper from `~/nix/walls` (override with `$WALLPAPER_DIR`),
 or run `theme /path/to/image`. [matugen](https://github.com/InioX/matugen) generates a Material You
 scheme from it at runtime, and niri, foot, mako, quickshell, GTK and neovim pick it up
-without a rebuild. Apps add their colors as `matugen.templates` (see `modules/features/colors.nix`).
+without a rebuild. Apps add their colors as `matugen.templates` (see `modules/system/theme/colors.nix`).
 
 ### Rebuild your system
 

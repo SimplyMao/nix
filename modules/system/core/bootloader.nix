@@ -1,5 +1,13 @@
-{ ... }: {
-  flake.nixosModules.bootloader = { pkgs, ... }: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.bootloader = {
+    pkgs,
+    lib,
+    ...
+  }: {
     boot = {
       loader = {
         timeout = 2;

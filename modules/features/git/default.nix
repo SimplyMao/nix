@@ -1,5 +1,13 @@
-{ ... }: {
-  flake.nixosModules.git = { ... }: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.git = {
+    pkgs,
+    lib,
+    ...
+  }: {
     programs.git = {
       enable = true;
       config.user = {

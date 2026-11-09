@@ -1,14 +1,11 @@
-{ ... }: {
-  flake.nixosModules.colors =
-    {
+{moduleWithSystem, ...}: {
+  flake.nixosModules.colors = moduleWithSystem (
+    {themeDir, ...}: {
       config,
       lib,
       pkgs,
       ...
-    }:
-    let
-      themeDir = "/home/mao/.local/state/theme";
-
+    }: let
       # Blended into the wallpaper's palette for the ANSI colors; matugen's base16 output is muddy.
       customColors = {
         red = "#e06c75";
@@ -19,76 +16,81 @@
         cyan = "#56b6c2";
       };
 
-      colorNames = [
-        "background"
-        "error"
-        "error_container"
-        "inverse_on_surface"
-        "inverse_primary"
-        "inverse_surface"
-        "on_background"
-        "on_error"
-        "on_error_container"
-        "on_primary"
-        "on_primary_container"
-        "on_primary_fixed"
-        "on_primary_fixed_variant"
-        "on_secondary"
-        "on_secondary_container"
-        "on_secondary_fixed"
-        "on_secondary_fixed_variant"
-        "on_surface"
-        "on_surface_variant"
-        "on_tertiary"
-        "on_tertiary_container"
-        "on_tertiary_fixed"
-        "on_tertiary_fixed_variant"
-        "outline"
-        "outline_variant"
-        "primary"
-        "primary_container"
-        "primary_fixed"
-        "primary_fixed_dim"
-        "scrim"
-        "secondary"
-        "secondary_container"
-        "secondary_fixed"
-        "secondary_fixed_dim"
-        "shadow"
-        "source_color"
-        "surface"
-        "surface_bright"
-        "surface_container"
-        "surface_container_high"
-        "surface_container_highest"
-        "surface_container_low"
-        "surface_container_lowest"
-        "surface_dim"
-        "surface_tint"
-        "surface_variant"
-        "tertiary"
-        "tertiary_container"
-        "tertiary_fixed"
-        "tertiary_fixed_dim"
-      ]
-      ++ lib.concatMap (c: [
-        c
-        "on_${c}"
-        "${c}_container"
-        "on_${c}_container"
-      ]) (lib.attrNames customColors);
+      colorNames =
+        [
+          "background"
+          "error"
+          "error_container"
+          "inverse_on_surface"
+          "inverse_primary"
+          "inverse_surface"
+          "on_background"
+          "on_error"
+          "on_error_container"
+          "on_primary"
+          "on_primary_container"
+          "on_primary_fixed"
+          "on_primary_fixed_variant"
+          "on_secondary"
+          "on_secondary_container"
+          "on_secondary_fixed"
+          "on_secondary_fixed_variant"
+          "on_surface"
+          "on_surface_variant"
+          "on_tertiary"
+          "on_tertiary_container"
+          "on_tertiary_fixed"
+          "on_tertiary_fixed_variant"
+          "outline"
+          "outline_variant"
+          "primary"
+          "primary_container"
+          "primary_fixed"
+          "primary_fixed_dim"
+          "scrim"
+          "secondary"
+          "secondary_container"
+          "secondary_fixed"
+          "secondary_fixed_dim"
+          "shadow"
+          "source_color"
+          "surface"
+          "surface_bright"
+          "surface_container"
+          "surface_container_high"
+          "surface_container_highest"
+          "surface_container_low"
+          "surface_container_lowest"
+          "surface_dim"
+          "surface_tint"
+          "surface_variant"
+          "tertiary"
+          "tertiary_container"
+          "tertiary_fixed"
+          "tertiary_fixed_dim"
+        ]
+        ++ lib.concatMap (c: [
+          c
+          "on_${c}"
+          "${c}_container"
+          "on_${c}_container"
+        ]) (lib.attrNames customColors);
 
       cfg = config.matugen;
 
-      matugenConfig = (pkgs.formats.toml { }).generate "matugen.toml" {
-        templates = lib.mapAttrs (name: t: {
-          input_path = pkgs.writeText "${name}-template" t.text;
-          output_path = t.output;
-        }) cfg.templates;
-        config.custom_colors = lib.mapAttrs (_: color: {
-          inherit color;
-          blend = true;
-        }) customColors;
+      matugenConfig = (pkgs.formats.toml {}).generate "matugen.toml" {
+        templates =
+          lib.mapAttrs (name: t: {
+            input_path = pkgs.writeText "${name}-template" t.text;
+            output_path = t.output;
+          })
+          cfg.templates;
+        config.custom_colors =
+          lib.mapAttrs (_: color: {
+            inherit color;
+            blend = true;
+          })
+          customColors;
       };
 
       theme = pkgs.writeShellApplication {
@@ -130,8 +132,7 @@
           wait
         '';
       };
-    in
-    {
+    in {
       options = {
         themeDir = lib.mkOption {
           type = lib.types.str;
@@ -157,16 +158,16 @@
         matugen = {
           defaultWallpaper = lib.mkOption {
             type = lib.types.path;
-            default = ../../walls/ascii.png;
+            default = ../../../walls/ascii.png;
             description = "Wallpaper used until one is picked with `theme`.";
           };
 
           templates = lib.mkOption {
-            default = { };
+            default = {};
             description = "Matugen templates, rendered by `theme` whenever the wallpaper changes.";
             type = lib.types.attrsOf (
               lib.types.submodule (
-                { name, ... }: {
+                {name, ...}: {
                   options = {
                     text = lib.mkOption {
                       type = lib.types.lines;
@@ -214,18 +215,19 @@
           on_surface
         ];
 
-        environment.systemPackages = [ theme ];
+        environment.systemPackages = [theme];
 
         # Render the templates before niri starts, so the files it and the apps include exist.
         systemd.user.services.theme-restore = {
           description = "Generate the color scheme from the current wallpaper";
-          wantedBy = [ "graphical-session-pre.target" ];
-          before = [ "graphical-session-pre.target" ];
+          wantedBy = ["graphical-session-pre.target"];
+          before = ["graphical-session-pre.target"];
           serviceConfig = {
             Type = "oneshot";
             ExecStart = "${lib.getExe theme} --restore";
           };
         };
       };
-    };
+    }
+  );
 }

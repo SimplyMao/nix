@@ -1,7 +1,14 @@
-{ ... }: {
-  flake.nixosModules.network = { ... }: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.network = {
+    pkgs,
+    lib,
+    ...
+  }: {
     networking = {
-      hostName = "nixos";
       firewall.enable = false;
       networkmanager = {
         enable = true;

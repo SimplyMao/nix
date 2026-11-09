@@ -1,5 +1,13 @@
-{ ... }: {
-  flake.nixosModules.locale = { pkgs, ... }: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.locale = {
+    pkgs,
+    lib,
+    ...
+  }: {
     time.timeZone = "Europe/Stockholm";
     i18n = {
       defaultLocale = "en_US.UTF-8";

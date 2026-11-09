@@ -7,9 +7,7 @@
   pkgs,
   modulesPath,
   ...
-}:
-
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -22,9 +20,9 @@
     "usbhid"
     "sd_mod"
   ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ ];
-  boot.extraModulePackages = [ ];
+  boot.initrd.kernelModules = [];
+  boot.kernelModules = [];
+  boot.extraModulePackages = [];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/222ce196-d8a6-47f8-9cd4-a32d4af1e911";
@@ -41,7 +39,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/90949da9-9965-417f-8042-85061e3a3fd0"; }
+    {device = "/dev/disk/by-uuid/90949da9-9965-417f-8042-85061e3a3fd0";}
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
