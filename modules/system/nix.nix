@@ -15,15 +15,12 @@
       nix-ld.enable = true;
     };
 
-    nix.channel.enable = false;
-    nix.settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      auto-optimise-store = true;
-      trusted-users = [ "@wheel" ];
+    nix = {
+      channel.enable = false;
+      optimise.automatic = true;
+      settings.experimental-features = [ "nix-command" "flakes" ];
     };
+
     nixpkgs.config.allowUnfree = true;
   };
 }
