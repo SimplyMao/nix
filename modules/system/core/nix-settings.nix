@@ -19,7 +19,6 @@
         enable = true;
         binfmt = true;
       };
-      nix-ld.enable = true;
       nh = {
         enable = true;
         flake = "$HOME/nix";
@@ -37,13 +36,5 @@
     };
 
     nixpkgs.config.allowUnfree = true;
-  };
-
-  # Extra arguments every perSystem block (and moduleWithSystem) can take
-  perSystem = {...}: {
-    _module.args = {
-      # Where matugen writes the generated theme files at runtime
-      themeDir = "/home/mao/.local/state/theme";
-    };
   };
 }

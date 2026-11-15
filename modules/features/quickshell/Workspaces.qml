@@ -20,7 +20,7 @@ Row {
 
       label: `${index + 1}`
       active: modelData.active || modelData.urgent
-      color: modelData.urgent ? (Theme.wallpaperLight ? Theme.onError : Theme.error) : Theme.barText
+      color: modelData.urgent ? Theme.error : Theme.barText
       onClicked: modelData.activate()
     }
   }

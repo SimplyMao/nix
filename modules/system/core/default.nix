@@ -10,12 +10,11 @@
   }: let
     modules = with self.nixosModules; [
       user
-      audio
       bootloader
-      network
       nix-settings
       hardware
       locale
+      fonts
     ];
   in {
     imports = modules;

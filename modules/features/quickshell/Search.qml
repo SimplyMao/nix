@@ -11,7 +11,7 @@ Rectangle {
 
     if (Launcher.mode === "wallpapers")
       return Launcher.wallpapers
-        .map(path => ({ name: path.split("/").pop(), run: () => Quickshell.execDetached(["theme", path]) }))
+        .map(path => ({ name: path.split("/").pop(), run: () => Quickshell.execDetached(["awww", "img", path]) }))
         .filter(item => item.name.toLowerCase().includes(query));
 
     if (!query) return [];

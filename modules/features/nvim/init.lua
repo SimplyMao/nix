@@ -44,11 +44,7 @@ vim.pack.add {
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/dmtrKovalenko/fff',
   'https://github.com/goolord/alpha-nvim',
-  'https://github.com/nvim-mini/mini.base16',
 }
-
--- Colors (generated from the wallpaper by `theme`)
-pcall(dofile, vim.fn.expand('~/.local/state/theme/nvim.lua'))
 
 require('nvim-treesitter').setup()
 vim.api.nvim_create_autocmd('FileType', {

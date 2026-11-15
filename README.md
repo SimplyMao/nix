@@ -11,36 +11,41 @@ loaded automatically, except files starting with `_`.
 ```
 modules/
 ├── parts.nix                     # flake-parts systems
-├── hosts/
+├── hosts/                        # one folder per machine
 │   └── mao/
 │       ├── default.nix           # nixosConfigurations.nixos: list of modules
-│       ├── system.nix            # `maoConfiguration`: hostname + hardware config
+│       ├── maoConfiguration.nix  # `maoConfiguration`: hostname + hardware config
 │       └── _hardware-configuration.nix
-├── attrs/
-│   └── desktop/                  # `desktop`: core, niri, keyd, bash, git, nvim, claude-code + apps
-├── system/
+├── attrs/                        # bundles of features, nothing new defined
+│   ├── development/              # `development`: git, nvim, claude-code
+│   └── gaming/                   # `gaming`: steam, gamemode, faugus-launcher
+├── system/                       # base system modules, no app configs
 │   ├── core/                     # `core`: base system every host gets
 │   │   ├── default.nix           # imports the modules below, stateVersion
-│   │   ├── audio.nix             # pipewire
 │   │   ├── bootloader.nix        # systemd-boot, plymouth, kernel
-│   │   ├── hardware.nix          # firmware, AMD graphics, zram, fstrim/fwupd
+│   │   ├── fonts.nix             # fonts and fontconfig settings
+│   │   ├── hardware.nix          # firmware, zram, fstrim/fwupd
 │   │   ├── locale.nix            # timezone, locale, console keymap
-│   │   ├── network.nix           # NetworkManager, DNS, firewall
-│   │   ├── nix-settings.nix      # nix settings, nh, nix-ld; perSystem args (themeDir)
-│   │   └── user.nix              # user account
-│   └── theme/                    # `theme`: colors, fonts, gtk
-│       ├── colors.nix            # `theme` script + runtime matugen templates
-│       ├── fonts.nix             # fonts and fontconfig settings
-│       └── gtk.nix               # adw-gtk3 + generated gtk.css
+│   │   ├── nix-settings.nix      # nix settings, nh
+│   │   └── user.nix              # user account + shell (bash)
+│   ├── audio/                    # `audio`: pipewire
+│   ├── desktop/                  # `desktop`: core, audio, network, niri, keyd, nix-ld, systemTheme + apps
+│   ├── drivers/
+│   │   └── amd.nix               # `amdDrivers`: AMD graphics
+│   ├── network/                  # `network`: NetworkManager, DNS, firewall
+│   ├── nix-ld/                   # `nix-ld`
+│   └── systemTheme/              # `systemTheme`: Catppuccin Mocha (mauve)
+│       ├── cursor.nix            # Bibata Modern Ice cursor
+│       ├── gtk.nix               # Catppuccin GTK + Papirus icons, dark mode
+│       └── plymouth.nix          # Catppuccin boot splash
 └── features/                     # one app per folder; wrappers are also flake packages
     ├── bash/                     # shell env & prompt
     ├── claude-code/              # claude-code CLI
     ├── foot/                     # foot terminal (packages.foot)
-    ├── gaming/                   # steam, gamemode, faugus-launcher
     ├── git/                      # git identity
     ├── keyd/                     # caps lock = esc on tap, super on hold
     ├── mako/                     # notifications (packages.mako)
-    ├── niri/                     # niri session (packages.niri); imports theme, bar, foot, mako
+    ├── niri/                     # niri session (packages.niri); imports bar, foot, mako
     ├── nvim/                     # neovim (packages.nvim) + config, symlinked to ~/.config/nvim
     └── quickshell/               # bar (packages.quickshell) + QML
 walls/
@@ -51,15 +56,14 @@ walls/
 
 ### Set your username
 
-The username `mao` appears in three places:
+The username `mao` appears in two places:
 
 - `modules/system/core/user.nix`: `users.users.mao`
-- `modules/system/core/nix-settings.nix`: `themeDir`
 - `modules/features/git/default.nix`: your git name and email
 
 ### Set your hostname
 
-In `modules/hosts/mao/system.nix`, set `networking.hostName`, and rename
+In `modules/hosts/mao/maoConfiguration.nix`, set `networking.hostName`, and rename
 `nixosConfigurations.nixos` in `modules/hosts/mao/default.nix` to match. `nh` picks the
 configuration by hostname.
 
@@ -83,12 +87,10 @@ them to match yours (`niri msg outputs` lists them).
 `modules/system/core/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
 The niri keyboard layout (`xkb`) in `modules/features/niri/default.nix` is `se`.
 
-### Wallpaper & colors
+### Wallpaper
 
-Press `Mod+W` (or run `theme`) to pick a wallpaper from `~/nix/walls` (override with `$WALLPAPER_DIR`),
-or run `theme /path/to/image`. [matugen](https://github.com/InioX/matugen) generates a Material You
-scheme from it at runtime, and niri, foot, mako, quickshell, GTK and neovim pick it up
-without a rebuild. Apps add their colors as `matugen.templates` (see `modules/system/theme/colors.nix`).
+Press `Mod+W` to pick a wallpaper from `~/nix/walls` (override with `$WALLPAPER_DIR`),
+or run `awww img /path/to/image`.
 
 ### Rebuild your system
 

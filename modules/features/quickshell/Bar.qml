@@ -13,8 +13,6 @@ PanelWindow {
   color: "transparent"
   WlrLayershell.keyboardFocus: searching ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-  WallpaperTone {}
-
   anchors {
     top: true
     left: true

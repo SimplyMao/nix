@@ -11,13 +11,10 @@
     ...
   }: let
     modules = with self.nixosModules; [
-      theme
       quickshell
       foot
       mako
     ];
-
-    c = config.colors;
   in {
     imports = modules;
 
@@ -61,35 +58,13 @@
       enable = true;
       package = self'.packages.niri;
     };
-
-    matugen.templates."niri.kdl".text = ''
-      layout {
-        focus-ring {
-          active-color "#${c.primary}"
-          inactive-color "#${c.outline_variant}"
-          urgent-color "#${c.error}"
-        }
-
-        tab-indicator {
-          active-color "#${c.primary}"
-          inactive-color "#${c.outline_variant}"
-          urgent-color "#${c.error}"
-        }
-      }
-
-      overview {
-        backdrop-color "#${c.surface}"
-      }
-    '';
   });
 
   perSystem = {
     pkgs,
     inputs',
-    themeDir,
     ...
   }: {
-    # Niri with its config baked in; colors are included from the generated theme
     packages.niri = inputs.wrapped.wrappers.niri.wrap {
       inherit pkgs;
       package = inputs'.niri.packages.niri;
@@ -166,7 +141,7 @@
           hot-corners { top-right; }
         }
 
-        spawn-sh-at-startup "awww-daemon & until awww query >/dev/null 2>&1; do sleep 0.1; done; awww img ${themeDir}/wallpaper"
+        spawn-at-startup "awww-daemon"
         spawn-at-startup "qs"
 
         prefer-no-csd
@@ -271,12 +246,6 @@
           XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
           XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
         }
-
-        animations {
-          on
-        }
-
-        include optional=true "${themeDir}/niri.kdl"
       '';
     };
   };

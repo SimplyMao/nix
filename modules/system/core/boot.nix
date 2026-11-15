@@ -14,7 +14,8 @@
         efi.canTouchEfiVariables = true;
         systemd-boot = {
           enable = true;
-          configurationLimit = 10;
+          # /boot is only 196M and each kernel+initrd is ~83M
+          configurationLimit = 2;
         };
       };
       plymouth.enable = true;
