@@ -33,7 +33,6 @@ modules/
 │   ├── jj.nix                # jj + jjui, wrapped with their config
 │   ├── lf.nix                # lf file manager (previews via sixel in foot)
 │   ├── memory.nix            # zram + systemd-oomd
-│   ├── session.nix           # bluetooth, upower, all firmware
 │   ├── impermanence.nix      # wipe / on boot, keep only persistence.* (off for now)
 │   ├── home-layout.nix       # which home folders survive a reboot
 │   ├── foot/                 # foot.nix = the wrapper, nixos.nix = system side
@@ -74,7 +73,7 @@ and a host imports the profiles it wants (`hosts/mao/mao.nix`):
 | profile    | what's in it                                                      |
 | ---------- | ----------------------------------------------------------------- |
 | `base`     | user + login shell, bash, nix, nh, locale, network, fonts, memory, impermanence |
-| `desktop`  | niri, quickshell, foot, pipewire, keyd, session, dark mode, helium, apps |
+| `desktop`  | niri, quickshell, foot, pipewire, keyd, dark mode, helium, apps |
 | `gaming`   | steam, gamemode, faugus-launcher                                  |
 
 To add a new profile, use a new name under `modules.nixos.<name>` and import it in a host.
@@ -103,7 +102,7 @@ the folders features list under `persistence.*` survive, on btrfs under `/persis
   stored in `/persist/userdata`
 - `persistence.cache.*`: app state you could lose (Steam, Discord, nvim plugins),
   stored in `/persist/usercache`
-- `persistence.directories` / `files`: system paths (`/var/lib/bluetooth`, ...),
+- `persistence.directories` / `files`: system paths (`/var/log`, ...),
   stored in `/persist/system`
 
 When you add an app, add the folders where it keeps its state next to it, the way
