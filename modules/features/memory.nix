@@ -1,6 +1,5 @@
 {
   modules.nixos.base = {
-    # Kill the runaway app instead of freezing when memory runs out
     systemd.oomd = {
       enableRootSlice = true;
       enableUserSlices = true;

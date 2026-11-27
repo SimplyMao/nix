@@ -37,6 +37,7 @@ modules/
 │   ├── impermanence.nix      # wipe / on boot, keep only persistence.* (off for now)
 │   ├── home-layout.nix       # which home folders survive a reboot
 │   ├── keyring.nix           # oo7 secret service, unlocked at login
+│   ├── ly.nix                # login screen
 │   ├── foot/                 # foot.nix = the wrapper, nixos.nix = system side
 │   ├── niri/                 # niri.nix = the wrapper, nixos.nix = session; + config.kdl
 │   ├── neovim/               # + init.lua, symlinked to ~/.config/nvim
@@ -75,7 +76,7 @@ and a host imports the profiles it wants (`hosts/mao/mao.nix`):
 | profile    | what's in it                                                      |
 | ---------- | ----------------------------------------------------------------- |
 | `base`     | user + login shell, bash, nix, nh, memory, impermanence |
-| `desktop`  | niri, quickshell, foot, pipewire, keyd, keyring, session, locale, fonts, dark mode, helium, apps |
+| `desktop`  | niri, ly, quickshell, foot, pipewire, keyd, keyring, session, locale, fonts, dark mode, helium, apps |
 | `gaming`   | steam, gamemode, faugus-launcher                                  |
 
 To add a new profile, use a new name under `modules.nixos.<name>` and import it in a host.

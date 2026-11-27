@@ -1,6 +1,7 @@
 {
   modules.nixos.desktop = {
     security.polkit.enable = true;
+    security.soteria.enable = true;
 
     hardware = {
       enableAllFirmware = true; # includes all redistributable firmware too
