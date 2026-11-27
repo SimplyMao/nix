@@ -4,107 +4,205 @@ maoOS has officially moved to NixOS :D
 
 ## Structure
 
-The flake uses [flake-parts](https://github.com/hercules-ci/flake-parts) and
-[import-tree](https://github.com/vic/import-tree). Every `.nix` file under `modules/` is
-loaded automatically, except files starting with `_`.
+There is no flake-parts or import-tree. `flake.nix` calls `default.nix`, which hands the
+pinned inputs to `lib/frame.nix`. The frame evaluates every `.nix` file under `modules/`
+(except files starting with `_`) as one module system and turns the result into
+`nixosConfigurations`, `packages`, `checks` and `formatter`.
+
+Inputs are pinned with [tack](.tack/pins.toml), not flake inputs.
 
 ```
+.tack/
+├── pins.toml                 # inputs: nixpkgs, wrapper-modules, niri, helium, disko, impermanence
+├── pins.lock.json            # locked revisions (written by tack)
+└── default.nix               # tack's resolver, don't edit
+lib/frame.nix                 # the module evaluator described above
 modules/
-├── parts.nix                     # flake-parts systems
-├── hosts/                        # one folder per machine
-│   └── mao/
-│       ├── default.nix           # nixosConfigurations.nixos: list of modules
-│       ├── maoConfiguration.nix  # `maoConfiguration`: hostname + hardware config
-│       └── _hardware-configuration.nix
-├── attrs/                        # bundles of features, nothing new defined
-│   ├── development/              # `development`: git, nvim, claude-code
-│   └── gaming/                   # `gaming`: steam, gamemode, faugus-launcher
-├── system/                       # base system modules, no app configs
-│   ├── core/                     # `core`: base system every host gets
-│   │   ├── default.nix           # imports the modules below, stateVersion
-│   │   ├── bootloader.nix        # systemd-boot, plymouth, kernel
-│   │   ├── fonts.nix             # fonts and fontconfig settings
-│   │   ├── hardware.nix          # firmware, zram, fstrim/fwupd
-│   │   ├── locale.nix            # timezone, locale, console keymap
-│   │   ├── nix-settings.nix      # nix settings, nh
-│   │   └── user.nix              # user account + shell (bash)
-│   ├── audio/                    # `audio`: pipewire
-│   ├── desktop/                  # `desktop`: core, audio, network, niri, keyd, nix-ld, systemTheme + apps
-│   ├── drivers/
-│   │   └── amd.nix               # `amdDrivers`: AMD graphics
-│   ├── network/                  # `network`: NetworkManager, DNS, firewall
-│   ├── nix-ld/                   # `nix-ld`
-│   └── systemTheme/              # `systemTheme`: Catppuccin Mocha (mauve)
-│       ├── cursor.nix            # Bibata Modern Ice cursor
-│       ├── gtk.nix               # Catppuccin GTK + Papirus icons, dark mode
-│       └── plymouth.nix          # Catppuccin boot splash
-└── features/                     # one app per folder; wrappers are also flake packages
-    ├── bash/                     # shell env & prompt
-    ├── claude-code/              # claude-code CLI
-    ├── foot/                     # foot terminal (packages.foot)
-    ├── git/                      # git identity
-    ├── keyd/                     # caps lock = esc on tap, super on hold
-    ├── mako/                     # notifications (packages.mako)
-    ├── niri/                     # niri session (packages.niri); imports bar, foot, mako
-    ├── nvim/                     # neovim (packages.nvim) + config, symlinked to ~/.config/nvim
-    └── quickshell/               # bar (packages.quickshell) + QML
-walls/
-└── ...                           # wallpapers
+├── meta/                     # plumbing, no system config
+│   ├── parts.nix             # the `modules`, `hosts` and `lib` options, systems
+│   ├── hosts.nix             # hosts.<name> -> nixosConfigurations.<name>
+│   ├── wrappers.nix          # wrappers.<name> -> packages.<name> / pkgs.mao.<name>
+│   ├── fmt.nix               # `nix fmt` (alejandra) + format/lint checks
+│   └── module-names.nix      # check: every profile is used by some host
+├── contracts/                # options features share
+│   ├── user.nix              # preferences.user.name (default "mao")
+│   └── persistence.nix       # persistence.* lists of what survives a reboot
+├── features/                 # one thing per file or folder
+│   ├── bash.nix, users.nix, locale.nix, nix.nix, nh.nix, network.nix, ...
+│   ├── environment.nix       # your login shell: bash with the CLI tools on its PATH
+│   ├── jj.nix                # jj + jjui, wrapped with their config
+│   ├── lf.nix                # lf file manager (previews via sixel in foot)
+│   ├── memory.nix            # zram + systemd-oomd
+│   ├── session.nix           # bluetooth, upower, all firmware
+│   ├── impermanence.nix      # wipe / on boot, keep only persistence.* (off for now)
+│   ├── home-layout.nix       # which home folders survive a reboot
+│   ├── foot/                 # foot.nix = the wrapper, nixos.nix = system side
+│   ├── niri/                 # niri.nix = the wrapper, nixos.nix = session; + config.kdl
+│   ├── neovim/               # + init.lua, symlinked to ~/.config/nvim
+│   ├── quickshell/           # + the bar's QML
+│   ├── mako.nix              # built, not installed (quickshell does notifications)
+│   └── theme/                # fonts, cursors, catppuccin gtk + plymouth
+└── hosts/
+    └── mao/
+        ├── mao.nix           # which profiles this machine gets, hostname, stateVersion
+        ├── boot.nix          # bootloader + kernel
+        ├── drivers.nix       # AMD GPU
+        ├── disko.nix         # disk layout for impermanence (only used after a reinstall)
+        └── _hardware.nix     # generated by nixos-generate-config, imported by mao.nix
+walls/                        # wallpapers
 ```
+
+### Profiles
+
+Every file either defines wrappers (`wrappers.*`) or adds to profiles
+(`modules.nixos.*`), never both. A wrapped program that also needs system setup gets a
+folder with `<name>.nix` (the wrapper) and `nixos.nix` (the system side).
+
+Features don't import each other. Each one adds itself to a profile:
+
+```nix
+{
+  modules.nixos.desktop = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.mpv];
+  };
+}
+```
+
+and a host imports the profiles it wants (`hosts/mao/mao.nix`):
+
+| profile    | what's in it                                                      |
+| ---------- | ----------------------------------------------------------------- |
+| `base`     | user + login shell, bash, nix, nh, locale, network, fonts, memory, impermanence |
+| `desktop`  | niri, quickshell, foot, pipewire, keyd, session, theme, helium, apps |
+| `gaming`   | steam, gamemode, faugus-launcher                                  |
+
+To add a new profile, use a new name under `modules.nixos.<name>` and import it in a host.
+`nix flake check` fails if a profile isn't imported by any host, which catches typos.
+
+### Wrapped programs
+
+A program with its config baked in is declared as `wrappers.<name>` (using
+[nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)) and shows up
+as `pkgs.mao.<name>` in every module and as `packages.x86_64-linux.<name>`, e.g.
+`nix run .#neovim`.
+
+### The environment shell
+
+Your login shell is `pkgs.mao.environment` (`features/environment.nix`): bash with nvim,
+jj, jjui, lf, aria2, nitch and claude-code on its PATH, and `EDITOR` set to nvim. Command
+line tools go in its `tools` list instead of `environment.systemPackages`. The prompt
+and the `lf` cd-on-quit function are in `features/bash.nix`.
+
+### Impermanence
+
+With `persistence.enable = true`, `/` is a RAM disk that's empty on every boot. Only
+the folders features list under `persistence.*` survive, on btrfs under `/persist`:
+
+- `persistence.data.*`: home folders you'd back up (`~/nix`, Documents, `.ssh`, ...),
+  stored in `/persist/userdata`
+- `persistence.cache.*`: app state you could lose (Steam, Discord, nvim plugins),
+  stored in `/persist/usercache`
+- `persistence.directories` / `files`: system paths (`/var/lib/bluetooth`, ...),
+  stored in `/persist/system`
+
+When you add an app, add the folders where it keeps its state next to it, the way
+`gaming.nix` and `helium.nix` do. It's **off** on the current install, because it
+needs the disko disk layout; see *Reinstalling with impermanence* below.
 
 ## First-time setup
 
-### Set your username
+### Username
 
-The username `mao` appears in two places:
+Set `preferences.user.name` in `modules/contracts/user.nix` (default `mao`). Your name and email
+for commits are in `modules/features/jj.nix`.
 
-- `modules/system/core/user.nix`: `users.users.mao`
-- `modules/features/git/default.nix`: your git name and email
+### Hostname
 
-### Set your hostname
+The host is `modules/hosts/mao/`. `nh` picks the configuration by hostname, so the
+folder's `hosts.mao` and `networking.hostName = "mao"` should match. For a new machine,
+copy the folder and rename both.
 
-In `modules/hosts/mao/maoConfiguration.nix`, set `networking.hostName`, and rename
-`nixosConfigurations.nixos` in `modules/hosts/mao/default.nix` to match. `nh` picks the
-configuration by hostname.
+### Hardware
 
-### Copy your hardware-configuration.nix
-
-Replace `modules/hosts/mao/_hardware-configuration.nix` with your own. Keep the leading `_`
-so import-tree doesn't load it as a flake module.
-
-### Drivers for your hardware
-
-In `modules/system/core/hardware.nix`, adjust the hardware-specific settings
-(e.g., AMD/Intel/Nvidia graphics).
+- `_hardware.nix`: what `nixos-generate-config --show-hardware-config` detected: kernel
+  modules needed at boot, which partitions mount where (by UUID), CPU microcode. Don't
+  edit it by hand; if you reinstall, swap disks or change hardware, rerun the command
+  and paste the output over the file. The leading `_` keeps the frame from loading it
+  as a module of its own; `mao.nix` imports it.
+- `drivers.nix`: GPU settings chosen on purpose.
 
 ### Monitors
 
-The `output` blocks in `modules/features/niri/default.nix` are set up for my two monitors. Change
-them to match yours (`niri msg outputs` lists them).
+The `output` blocks in `modules/features/niri/config.kdl` are set up for my two monitors.
+Change them to match yours (`niri msg outputs` lists them).
 
 ### Locale & keyboard
 
-`modules/system/core/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
-The niri keyboard layout (`xkb`) in `modules/features/niri/default.nix` is `se`.
+`modules/features/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
+The niri keyboard layout (`xkb`) in `modules/features/niri/config.kdl` is `se`.
 
 ### Wallpaper
 
 Press `Mod+W` to pick a wallpaper from `~/nix/walls` (override with `$WALLPAPER_DIR`),
 or run `awww img /path/to/image`.
 
-### Rebuild your system
+## Rebuilding
 
-For the first rebuild, cd into your nix configuration directory and run:
-
-```bash
-sudo nixos-rebuild switch --flake .#nixos
-```
-
-After that, you will have `nh` installed, which makes rebuilding easier. Run `nh os switch` from anywhere, or to update flakes and rebuild:
+The first time, from this directory:
 
 ```bash
-nh os switch --update
+sudo nixos-rebuild switch --flake .#mao
 ```
 
-Old generations are cleaned up automatically by `nh clean` (keeps the last 5 and anything from the past week).
-Run `nix flake check` before pushing; it evaluates the system.
+After that, `nh os switch` works from anywhere.
+
+### Updating
+
+```bash
+tack update        # bump all pins (or: tack update niri)
+tack look          # see what's newer upstream without changing anything
+nh os switch
+```
+
+Old generations are cleaned up automatically by `nh clean` (keeps the last 5 and anything
+from the past week).
+
+### Reinstalling with impermanence
+
+This **erases the whole disk**. Back up everything in your home folder first.
+
+1. Boot the NixOS installer and get this repo onto it (USB stick or `jj git clone`).
+2. In `modules/hosts/mao/disko.nix`, set `device` to your disk from `ls -l /dev/disk/by-id/`.
+3. In `modules/hosts/mao/mao.nix`, set `persistence.enable = true`.
+4. Partition, format and mount the disk at `/mnt`:
+   ```bash
+   sudo nix --extra-experimental-features "nix-command flakes" \
+     run github:nix-community/disko -- --mode destroy,format,mount --flake .#mao
+   ```
+5. Regenerate the hardware file without disks (disko owns those now):
+   ```bash
+   nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
+     > modules/hosts/mao/_hardware.nix
+   ```
+6. Set your password, and put the config where it'll live:
+   ```bash
+   mkpasswd -m yescrypt | sudo tee /mnt/persist/passwd
+   sudo mkdir -p /mnt/persist/userdata/home/mao
+   sudo cp -r . /mnt/persist/userdata/home/mao/nix
+   sudo chown -R 1000:100 /mnt/persist/userdata/home/mao
+   ```
+7. Install and reboot:
+   ```bash
+   sudo nixos-install --flake .#mao --no-root-passwd
+   ```
+
+If `persistence.enable` is turned on without steps 2–5, the config refuses to evaluate
+(the old ext4 `/` conflicts with the RAM disk), so the running system can't be broken by
+accident.
+
+### Before pushing
+
+```bash
+nix fmt            # alejandra
+nix flake check    # evaluates the system, format + lint + profile-name checks
+```
