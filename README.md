@@ -41,7 +41,8 @@ modules/
 │   ├── neovim/               # + init.lua, symlinked to ~/.config/nvim
 │   ├── quickshell/           # + the bar's QML
 │   ├── mako.nix              # built, not installed (quickshell does notifications)
-│   └── theme/                # fonts, cursors, catppuccin gtk + plymouth
+│   ├── fonts.nix
+│   └── dark-mode.nix         # default Adwaita theme in dark mode + boot splash
 └── hosts/
     └── mao/
         ├── mao.nix           # which profiles this machine gets, hostname, stateVersion
@@ -73,7 +74,7 @@ and a host imports the profiles it wants (`hosts/mao/mao.nix`):
 | profile    | what's in it                                                      |
 | ---------- | ----------------------------------------------------------------- |
 | `base`     | user + login shell, bash, nix, nh, locale, network, fonts, memory, impermanence |
-| `desktop`  | niri, quickshell, foot, pipewire, keyd, session, theme, helium, apps |
+| `desktop`  | niri, quickshell, foot, pipewire, keyd, session, dark mode, helium, apps |
 | `gaming`   | steam, gamemode, faugus-launcher                                  |
 
 To add a new profile, use a new name under `modules.nixos.<name>` and import it in a host.
