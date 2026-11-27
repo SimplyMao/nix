@@ -1,19 +1,8 @@
 {
-  modules.nixos.desktop = {
-    lib,
-    pkgs,
-    ...
-  }: {
-    security = {
-      polkit.enable = true;
-      soteria.enable = true;
-      pam.services.ly.oo7.enable = true;
-    };
+  modules.nixos.desktop = {pkgs, ...}: {
+    security.soteria.enable = true;
 
     services = {
-      oo7.enable = true;
-      gnome.gnome-keyring.enable = false;
-
       displayManager.ly = {
         enable = true;
         x11Support = false;
@@ -27,8 +16,6 @@
       };
     };
 
-    xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7";
-
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
@@ -37,16 +24,11 @@
       playerctl
       nautilus
       awww
-      oo7
     ];
 
     programs.niri = {
       enable = true;
       package = pkgs.mao.niri;
     };
-
-    persistence.data.directories = [
-      ".local/share/keyrings" # oo7
-    ];
   };
 }

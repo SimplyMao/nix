@@ -20,7 +20,9 @@
       ui.merge-editor = "nvimdiff";
       snapshot.max-new-file-size = "50MiB";
       snapshot.auto-update-stale = true;
-      revsets.log-graph-prioritize = "present(default@) | present(main)";
+      revsets = {
+        log-graph-prioritize = "present(default@) | present(main)";
+      };
 
       # jj shells out to git for fetch/push; git isn't installed system-wide
       git.executable-path = "${pkgs.git}/bin/git";
@@ -103,7 +105,9 @@
           }
         ];
       };
-      flags."-r" = allRevset;
+      flags = {
+        "-r" = allRevset;
+      };
       env.JJUI_CONFIG_DIR = let
         generatedFile = tomlFormat.generate "config.toml" config.settings;
         configDir = pkgs.runCommand "jjui-config-dir" {} ''

@@ -4,13 +4,8 @@
       "nix"
       "Documents"
       "Downloads"
-      "Pictures"
-      "Videos"
-      "Music"
+
       ".ssh"
-    ];
-    persistence.data.files = [
-      ".bash_history"
     ];
   };
 }

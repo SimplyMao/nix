@@ -1,5 +1,5 @@
 {
-  # Default GTK theme (Adwaita) in dark mode, default boot splash
+  # Default GTK theme (Adwaita) in dark mode
   modules.nixos.desktop = {
     programs.dconf = {
       enable = true;
@@ -10,7 +10,5 @@
         }
       ];
     };
-
-    boot.plymouth.enable = true;
   };
 }

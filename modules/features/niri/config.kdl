@@ -112,7 +112,7 @@ blur {
 binds {
   Mod+Space { spawn "qs" "ipc" "call" "launcher" "toggle"; }
   Mod+Return { spawn "foot"; }
-  Mod+Y { spawn "foot" "-e" "yazi"; }
+  Mod+Y { spawn "foot" "-e" "@lf@"; }
   Mod+E { spawn "nautilus"; }
   Mod+B { spawn "helium"; }
   Mod+W { spawn "qs" "ipc" "call" "launcher" "wallpapers"; }

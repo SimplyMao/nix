@@ -7,7 +7,8 @@
   }: {
     users.users.${config.preferences.user.name} = {
       isNormalUser = true;
-      extraGroups = ["wheel"];
+      description = "${config.preferences.user.name}'s account";
+      extraGroups = ["wheel" "networkmanager"];
       shell = pkgs.mao.environment;
 
       # With impermanence /etc/shadow is wiped every boot, so the password
