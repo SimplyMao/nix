@@ -52,7 +52,7 @@
     ...
   }: let
     tomlFormat = pkgs.formats.toml {};
-    editor = lib.getExe pkgs.mao.neovim;
+    editor = lib.getExe pkgs.mao.neovimDynamic;
     allRevset = "all()";
     mineRevset = "present(@) | ancestors(mine() & mutable(), 2) | present(trunk())";
   in {
@@ -69,30 +69,26 @@
           {
             name = "edit-file";
             desc = "edit file";
-            lua =
-              #lua
-              ''
-                local file = context.file()
-                if not file then
-                  return
-                end
-                exec_shell(string.format("%s %q", os.getenv("EDITOR") or "${editor}", file))
-              '';
+            lua = ''
+              local file = context.file()
+              if not file then
+                return
+              end
+              exec_shell(string.format("%s %q", os.getenv("EDITOR") or "${editor}", file))
+            '';
             key = "e";
             scope = "revisions.details";
           }
           {
             name = "toggle-mine";
             desc = "toggle mine/all";
-            lua =
-              #lua
-              ''
-                if revset.current() == "${mineRevset}" then
-                  revset.set("${allRevset}")
-                else
-                  revset.set("${mineRevset}")
-                end
-              '';
+            lua = ''
+              if revset.current() == "${mineRevset}" then
+                revset.set("${allRevset}")
+              else
+                revset.set("${mineRevset}")
+              end
+            '';
             key = "m";
             scope = "revisions";
           }

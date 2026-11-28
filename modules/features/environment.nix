@@ -1,6 +1,4 @@
 {lib, ...}: {
-  # Your login shell: bash with the CLI tools on its PATH. Tools are added here
-  # instead of being installed system-wide.
   wrappers.environment = {
     wlib,
     pkgs,
@@ -8,7 +6,7 @@
     ...
   }: let
     tools = [
-      pkgs.mao.neovim
+      pkgs.mao.neovimDynamic
       pkgs.mao.jujutsu
       pkgs.mao.jjui
       pkgs.mao.lf
@@ -22,15 +20,13 @@
     package = pkgs.bashInteractive;
     binName = "environment";
 
-    # Load NixOS's environment first (it sets PATH outright), then put the
-    # tools in front. Doing it here means /etc/profile skips it later.
     runShell = [
       ''
         if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ] && [ -e /etc/set-environment ]; then
           . /etc/set-environment
         fi
         export PATH="${lib.makeBinPath tools}:$PATH"
-        export EDITOR="${lib.getExe pkgs.mao.neovim}"
+        export EDITOR="${lib.getExe pkgs.mao.neovimDynamic}"
         export VISUAL="$EDITOR"
       ''
     ];
