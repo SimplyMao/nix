@@ -1,9 +1,5 @@
 {lib, ...}: {
-  wrappers.jujutsu = {
-    wlib,
-    pkgs,
-    ...
-  }: let
+  wrappers.jujutsu = {wlib, ...}: let
     logCommand = ["log" "--reversed" "--no-pager" "-r" "all()" "-n" "20"];
   in {
     imports = [wlib.wrapperModules.jujutsu];
@@ -23,9 +19,6 @@
       revsets = {
         log-graph-prioritize = "present(default@) | present(main)";
       };
-
-      # jj shells out to git for fetch/push
-      git.executable-path = "${pkgs.git}/bin/git";
 
       merge-tools.nvimdiff = {
         program = "nvim";
