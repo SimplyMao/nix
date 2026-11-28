@@ -162,10 +162,10 @@ change `device` in `disko.nix` first.
    sudo nix --extra-experimental-features "nix-command flakes" \
      run github:nix-community/disko -- --mode destroy,format,mount --flake .#mao
    ```
-3. Install, set your password and reboot:
+3. Install and reboot. Your password comes from `hashedPassword` in
+   `modules/features/users.nix` (make a new one with `mkpasswd -m yescrypt`):
    ```bash
    sudo nixos-install --flake .#mao --no-root-passwd
-   sudo nixos-enter --root /mnt -c "passwd mao"
    ```
 
 ### Before pushing
