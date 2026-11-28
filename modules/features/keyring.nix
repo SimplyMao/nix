@@ -1,5 +1,4 @@
 {
-  # oo7: a Rust drop-in for gnome-keyring (Secret Service), unlocked at login by ly
   modules.nixos.desktop = {
     lib,
     pkgs,
@@ -16,8 +15,6 @@
 
     environment.systemPackages = [pkgs.oo7];
 
-    # git (and jj, which shells out to it) keeps HTTPS logins in oo7.
-    # Written to /etc/gitconfig.
     programs.git = {
       enable = true;
       config.credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";

@@ -8,7 +8,6 @@
         PS1='\w λ '
       '';
       interactiveShellInit = ''
-        # lf: cd into the last directory on quit
         lf() {
           cd "$(command lf -print-last-dir "$@")" || return
         }

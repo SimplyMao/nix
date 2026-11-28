@@ -4,7 +4,7 @@
     security.soteria.enable = true;
 
     hardware = {
-      enableAllFirmware = true; # includes all redistributable firmware too
+      enableAllFirmware = true;
 
       graphics = {
         enable = true;

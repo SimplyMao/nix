@@ -1,5 +1,4 @@
 {
-  # Default GTK theme (Adwaita) in dark mode
   modules.nixos.desktop = {
     programs.dconf = {
       enable = true;

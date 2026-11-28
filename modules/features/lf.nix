@@ -19,7 +19,6 @@
 
     conf =
       pkgs.writeText "config"
-      # bash
       ''
         set reverse true
         set preview true
