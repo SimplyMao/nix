@@ -89,7 +89,7 @@ as `pkgs.mao.<name>` in every module and as `packages.x86_64-linux.<name>`, e.g.
 ### The environment shell
 
 Your login shell is `pkgs.mao.environment` (`features/environment.nix`): bash with nvim,
-jj (plus git), jjui, lf, aria2, nitch, tack and claude-code on its PATH, and `EDITOR` set to nvim. Command
+jj, jjui, lf, aria2, nitch, tack and claude-code on its PATH, and `EDITOR` set to nvim. Command
 line tools go in its `tools` list instead of `environment.systemPackages`. The prompt
 and the `lf` cd-on-quit function are in `features/bash.nix`.
 
