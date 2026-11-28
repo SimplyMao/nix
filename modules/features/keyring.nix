@@ -15,5 +15,12 @@
     xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7";
 
     environment.systemPackages = [pkgs.oo7];
+
+    # git (and jj, which shells out to it) keeps HTTPS logins in oo7.
+    # Written to /etc/gitconfig.
+    programs.git = {
+      enable = true;
+      config.credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
+    };
   };
 }
