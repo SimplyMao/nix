@@ -11,8 +11,8 @@
 
     disko.devices = {
       disk.main = {
-        # Set before installing: `ls -l /dev/disk/by-id/` on this machine
-        device = "/dev/disk/by-id/CHANGE-ME";
+        # `ls -l /dev/disk/by-id/` on this machine (Corsair Force MP510)
+        device = "/dev/disk/by-id/nvme-Force_MP510_204382990001291945A8";
         type = "disk";
         content = {
           type = "gpt";

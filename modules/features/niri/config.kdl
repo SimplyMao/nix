@@ -70,9 +70,6 @@ gestures {
   hot-corners { top-right; }
 }
 
-spawn-at-startup "awww-daemon"
-spawn-at-startup "qs"
-
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Downloads/Screenshot %Y-%m-%d %H-%M-%S.png"
@@ -110,12 +107,12 @@ blur {
 }
 
 binds {
-  Mod+Space { spawn "qs" "ipc" "call" "launcher" "toggle"; }
+  Mod+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
   Mod+Return { spawn "foot"; }
   Mod+Y { spawn "foot" "-e" "@lf@"; }
   Mod+E { spawn "nautilus"; }
   Mod+B { spawn "helium"; }
-  Mod+W { spawn "qs" "ipc" "call" "launcher" "wallpapers"; }
+  Mod+W { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
   Mod+S { screenshot show-pointer=false; }
   Mod+O repeat=false { toggle-overview; }
   Mod+Alt+S { show-hotkey-overlay; }

@@ -21,3 +21,7 @@ nixpkgs = "nixpkgs"
 
 [inputs.impermanence]
 url = "github:nix-community/impermanence"
+
+[inputs.dux-shell]
+url = "github:duxlabs-dev/dux-shell"
+follows = { nixpkgs = "nixpkgs" }

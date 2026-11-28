@@ -9,9 +9,9 @@
       ./_hardware.nix
     ];
 
-    # Impermanence + the disko layout. Only turn on as part of a reinstall
-    # (see README); on the current install this would leave nothing to boot.
-    persistence.enable = false;
+    # Impermanence + the disko layout. Install with the README's reinstall
+    # steps; switching to this on the old single-btrfs install won't boot.
+    persistence.enable = true;
 
     networking.hostName = "mao";
 

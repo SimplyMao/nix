@@ -7,6 +7,14 @@
     "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
     "lastModified": 1795168368
   },
+  "dux-shell": {
+    "type": "github",
+    "owner": "duxlabs-dev",
+    "repo": "dux-shell",
+    "rev": "82c5ef5305aa78c0a804469b5288b0f81b9eb8aa",
+    "narHash": "sha256-+hGML+4DmIkHHInM0pFnPXDkwF4vTC5FLTruIzJ1tJQ=",
+    "lastModified": 1795866024
+  },
   "helium": {
     "type": "github",
     "owner": "schembriaiden",
