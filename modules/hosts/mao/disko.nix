@@ -1,13 +1,10 @@
 {inputs, ...}: {
-  # The disk layout for impermanence: / in RAM, everything kept lives on btrfs
-  # subvolumes (/nix and /persist). Only used once `persistence.enable` is on;
-  # until then the partitions in _hardware.nix are what's mounted.
+  # The disk layout: an ESP and one btrfs partition with subvolumes for / and /nix.
+  # NixOS mounts these from here (_hardware.nix has no fileSystems).
   #
-  # Applying this FORMATS THE DISK. It's run once, from the installer.
-  hosts.mao = {config, ...}: {
+  # Running the disko CLI on this FORMATS THE DISK. It's only for fresh installs.
+  hosts.mao = {
     imports = [inputs.disko.nixosModules.disko];
-
-    disko.enableConfig = config.persistence.enable;
 
     disko.devices = {
       disk.main = {
@@ -35,9 +32,9 @@
                 type = "btrfs";
                 extraArgs = ["-f"];
                 subvolumes = {
-                  "/persist" = {
-                    mountpoint = "/persist";
-                    mountOptions = ["subvol=persist" "noatime" "compress=zstd:1"];
+                  "/root" = {
+                    mountpoint = "/";
+                    mountOptions = ["subvol=root" "noatime" "compress=zstd:1"];
                   };
                   "/nix" = {
                     mountpoint = "/nix";
@@ -48,11 +45,6 @@
             };
           };
         };
-      };
-
-      nodev."/" = {
-        fsType = "tmpfs";
-        mountOptions = ["size=25%" "mode=755"];
       };
     };
   };

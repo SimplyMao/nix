@@ -15,9 +15,5 @@
     xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7";
 
     environment.systemPackages = [pkgs.oo7];
-
-    persistence.data.directories = [
-      ".local/share/keyrings"
-    ];
   };
 }

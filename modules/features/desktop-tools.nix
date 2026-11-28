@@ -5,14 +5,11 @@
       pkgs.wl-clipboard-rs
       pkgs.playerctl
       pkgs.mpv
+      pkgs.imv
       pkgs.discord
       pkgs.cider-2
     ];
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-    persistence.cache.directories = [
-      ".config/discord"
-    ];
   };
 }

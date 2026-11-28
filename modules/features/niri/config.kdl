@@ -29,7 +29,7 @@ layout {
   struts {
     left 20
     right 20
-    top 0
+    top 10
     bottom 10
   }
   center-focused-column "never"
@@ -107,12 +107,12 @@ blur {
 }
 
 binds {
-  Mod+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+  Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
   Mod+Return { spawn "foot"; }
   Mod+Y { spawn "foot" "-e" "@lf@"; }
   Mod+E { spawn "nautilus"; }
   Mod+B { spawn "helium"; }
-  Mod+W { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
+  Mod+W { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
   Mod+S { screenshot show-pointer=false; }
   Mod+O repeat=false { toggle-overview; }
   Mod+Alt+S { show-hotkey-overlay; }

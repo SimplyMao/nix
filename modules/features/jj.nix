@@ -24,7 +24,7 @@
         log-graph-prioritize = "present(default@) | present(main)";
       };
 
-      # jj shells out to git for fetch/push; git isn't installed system-wide
+      # jj shells out to git for fetch/push
       git.executable-path = "${pkgs.git}/bin/git";
 
       merge-tools.nvimdiff = {
@@ -49,6 +49,13 @@
         merge-tool-edits-conflict-markers = true;
         edit-args = ["-f" "-d" "$left" "$right"];
       };
+    };
+
+    # Ship plain git next to jj, so it's on the login shell's PATH too
+    # (nix needs it to fetch git dependencies, e.g. niri's).
+    wrapperVariants.git = {
+      mirror = false;
+      package = pkgs.git;
     };
   };
 

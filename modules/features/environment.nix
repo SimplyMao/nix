@@ -14,6 +14,7 @@
       pkgs.mao.lf
       pkgs.aria2
       pkgs.nitch
+      pkgs.tack
       pkgs.claude-code
     ];
   in {

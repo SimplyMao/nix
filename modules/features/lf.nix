@@ -17,19 +17,6 @@
       ${pkgs.pistol}/bin/pistol "$file"
     '';
 
-    # Highlight folders that survive reboots (impermanence)
-    persistColors = pkgs.writeShellScriptBin "persist-colors.sh" ''
-      ${pkgs.gawk}/bin/awk '
-        $4 ~ /^\/persist\// {
-          path = $5
-          gsub(/\\040/, " ", path)
-          out = out sep path "=01;33"
-          sep = ":"
-        }
-        END { print out }
-      ' /proc/self/mountinfo
-    '';
-
     conf =
       pkgs.writeText "config"
       # bash
@@ -71,7 +58,6 @@
         map gn cd ~/nix
         map gs cd ~/.local/share
         map gm cd /run/media
-        map gH cd /persist/userdata
 
         map ee $ $EDITOR "$f"
         map e. $ $EDITOR .
@@ -86,8 +72,5 @@
     imports = [wlib.modules.default];
     package = pkgs.lf;
     addFlag = ["-config" (toString conf)];
-    runShell = [
-      ''export LF_COLORS="$(${persistColors}/bin/persist-colors.sh)''${LF_COLORS:+:$LF_COLORS}"''
-    ];
   };
 }
