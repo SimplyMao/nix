@@ -9,7 +9,6 @@ o.confirm = true
 o.cmdheight = 0
 o.clipboard = "unnamedplus"
 
-o.swapfile = true
 o.undofile = true
 
 o.ignorecase = true
@@ -23,7 +22,6 @@ o.shiftwidth = 4
 o.expandtab = true
 
 o.scrolloff = 9
-o.scroll = 6
 o.cursorline = true
 o.signcolumn = "yes"
 o.laststatus = 3
@@ -33,9 +31,6 @@ o.winborder = "single"
 o.pumheight = 16
 o.updatetime = 300
 
-o.encoding = "utf-8"
-o.hidden = true
-o.termguicolors = true
 o.mouse = "a"
 
 o.langmap =

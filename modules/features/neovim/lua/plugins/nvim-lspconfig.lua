@@ -2,10 +2,6 @@ return {
     "nvim-lspconfig",
     lazy = false,
     after = function()
-        vim.lsp.config("*", {
-            capabilities = require("blink.cmp").get_lsp_capabilities(),
-        })
-
         vim.api.nvim_create_autocmd("LspAttach", {
             group = vim.api.nvim_create_augroup("mao_lsp", { clear = true }),
             callback = function(args)
@@ -15,7 +11,6 @@ return {
                 vim.keymap.set("n", "<leader>F", vim.lsp.buf.format, opts)
                 vim.keymap.set("n", "<leader>k", vim.diagnostic.open_float, opts)
                 vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist, opts)
-                vim.keymap.set("n", "gD", vim.lsp.buf.type_definition, opts)
             end,
         })
     end,

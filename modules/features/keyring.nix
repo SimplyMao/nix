@@ -1,6 +1,7 @@
 {
   modules.nixos.desktop =
     {
+      config,
       lib,
       pkgs,
       ...
@@ -19,7 +20,8 @@
 
       programs.git = {
         enable = true;
-        config.credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
+        package = pkgs.gitFull;
+        config.credential.helper = "${config.programs.git.package}/bin/git-credential-libsecret";
       };
     };
 }

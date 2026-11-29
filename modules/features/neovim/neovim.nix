@@ -45,6 +45,7 @@
           pkgs.git
           pkgs.ripgrep
           pkgs.fd
+          pkgs.fzf
         ];
 
         specs.init = {
@@ -60,10 +61,8 @@
             pkgs.vimPlugins.lz-n
             pkgs.vimPlugins.nvim-lspconfig
             pkgs.vimPlugins.nvim-treesitter.withAllGrammars
-            pkgs.vimPlugins.nvim-web-devicons
-            pkgs.vimPlugins.alpha-nvim
+            pkgs.vimPlugins.mini-icons
 
-            pkgs.vimPlugins.lspkind-nvim
             pkgs.vimPlugins.colorful-menu-nvim
             pkgs.vimPlugins.blink-cmp
           ];
@@ -72,9 +71,9 @@
         specs.lazyPlugins = {
           lazy = true;
           data = [
-            pkgs.vimPlugins.nvim-autopairs
+            pkgs.vimPlugins.blink-pairs
             pkgs.vimPlugins.flash-nvim
-            pkgs.vimPlugins.fff-nvim
+            pkgs.vimPlugins.fzf-lua
             pkgs.vimPlugins.mini-files
           ];
         };

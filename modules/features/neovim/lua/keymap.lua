@@ -30,6 +30,3 @@ keymap("n", "<C-h>", ":vertical resize -2<CR>", opts)
 keymap("n", "<C-l>", ":vertical resize +2<CR>", opts)
 keymap("n", "<C-k>", ":resize -2<CR>", opts)
 keymap("n", "<C-j>", ":resize +2<CR>", opts)
-
-keymap("n", "<C-d>", "5<C-d>", opts)
-keymap("n", "<C-u>", "5<C-u>", opts)

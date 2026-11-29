@@ -4,7 +4,6 @@
       pkgs.wl-clipboard-rs
       pkgs.playerctl
       pkgs.nautilus
-      pkgs.yazi
       pkgs.sunshine
       pkgs.discord
       pkgs.mpv

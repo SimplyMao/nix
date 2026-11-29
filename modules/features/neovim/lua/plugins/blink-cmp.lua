@@ -39,28 +39,21 @@ return {
 
                             kind_icon = {
                                 text = function(ctx)
-                                    local icon = ctx.kind_icon
-                                    if vim.tbl_contains({ "Path" }, ctx.source_name) then
-                                        local dev_icon, _ = require("nvim-web-devicons").get_icon(ctx.label)
-                                        if dev_icon then
-                                            icon = dev_icon
-                                        end
+                                    local icon
+                                    if ctx.source_name == "Path" then
+                                        icon = require("mini.icons").get("file", ctx.label)
                                     else
-                                        icon = require("lspkind").symbolic(ctx.kind, {
-                                            mode = "symbol",
-                                        })
+                                        icon = require("mini.icons").get("lsp", ctx.kind)
                                     end
-
                                     return icon .. ctx.icon_gap
                                 end,
 
                                 highlight = function(ctx)
-                                    local hl = ctx.kind_hl
-                                    if vim.tbl_contains({ "Path" }, ctx.source_name) then
-                                        local dev_icon, dev_hl = require("nvim-web-devicons").get_icon(ctx.label)
-                                        if dev_icon then
-                                            hl = dev_hl
-                                        end
+                                    local _, hl
+                                    if ctx.source_name == "Path" then
+                                        _, hl = require("mini.icons").get("file", ctx.label)
+                                    else
+                                        _, hl = require("mini.icons").get("lsp", ctx.kind)
                                     end
                                     return hl
                                 end,
