@@ -22,7 +22,7 @@ modules/
 │   ├── parts.nix             # the `modules`, `hosts` and `lib` options, systems
 │   ├── hosts.nix             # hosts.<name> -> nixosConfigurations.<name>
 │   ├── wrappers.nix          # wrappers.<name> -> packages.<name> / pkgs.mao.<name>
-│   ├── fmt.nix               # `nix fmt` (alejandra) + format/lint checks
+│   ├── fmt.nix               # `nix fmt` (nixfmt) + format/lint checks
 │   └── module-names.nix      # check: every profile is used by some host
 ├── contracts/                # options features share
 │   └── user.nix              # preferences.user.name (default "mao")
@@ -171,6 +171,6 @@ change `device` in `disko.nix` first.
 ### Before pushing
 
 ```bash
-nix fmt            # alejandra
+nix fmt            # nixfmt
 nix flake check    # evaluates the system, format + lint + profile-name checks
 ```

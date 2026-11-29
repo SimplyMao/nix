@@ -1,4 +1,4 @@
-{self, ...}: {
+{ self, ... }: {
   hosts.mao = {
     imports = [
       self.modules.nixos.base

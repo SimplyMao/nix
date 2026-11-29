@@ -5,24 +5,23 @@
   pkgsFor,
   build,
   ...
-}: let
+}:
+let
   inherit (config) nixpkgsOverlays;
-in {
-  nixosConfigurations =
-    lib.mapAttrs
-    (_: module:
-      inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          module
-          ({config, ...}: {
-            nixpkgs.overlays =
-              nixpkgsOverlays
-              ++ [
-                (_: _: {inherit (pkgsFor.${config.nixpkgs.hostPlatform.system}) mao;})
-              ];
-          })
-          {system.configurationRevision = build.revision;}
-        ];
-      })
-    config.hosts;
+in
+{
+  nixosConfigurations = lib.mapAttrs (
+    _: module:
+    inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        module
+        ({ config, ... }: {
+          nixpkgs.overlays = nixpkgsOverlays ++ [
+            (_: _: { inherit (pkgsFor.${config.nixpkgs.hostPlatform.system}) mao; })
+          ];
+        })
+        { system.configurationRevision = build.revision; }
+      ];
+    }
+  ) config.hosts;
 }

@@ -1,5 +1,5 @@
 {
-  modules.nixos.desktop = {pkgs, ...}: {
+  modules.nixos.desktop = { pkgs, ... }: {
     fonts = {
       packages = with pkgs; [
         nerd-fonts.jetbrains-mono
@@ -9,9 +9,9 @@
       fontconfig = {
         enable = true;
         defaultFonts = {
-          monospace = ["JetBrainsMono Nerd Font Mono"];
-          sansSerif = ["Inter"];
-          serif = ["Lora"];
+          monospace = [ "JetBrainsMono Nerd Font Mono" ];
+          sansSerif = [ "Inter" ];
+          serif = [ "Lora" ];
         };
         antialias = true;
         hinting.enable = false;

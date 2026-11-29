@@ -1,6 +1,6 @@
 {
-  wrappers.foot = {wlib, ...}: {
-    imports = [wlib.wrapperModules.foot];
+  wrappers.foot = { wlib, ... }: {
+    imports = [ wlib.wrapperModules.foot ];
 
     settings = {
       main = {

@@ -1,6 +1,6 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   hosts.mao = {
-    imports = [inputs.disko.nixosModules.disko];
+    imports = [ inputs.disko.nixosModules.disko ];
 
     disko.devices = {
       disk.main = {
@@ -28,7 +28,7 @@
               size = "100%";
               content = {
                 type = "btrfs";
-                extraArgs = ["-f"];
+                extraArgs = [ "-f" ];
                 subvolumes = {
                   "/root" = {
                     mountpoint = "/";

@@ -3,7 +3,7 @@
   lastModified ? null,
 }:
 import ./lib/frame.nix {
-  inputs = (import ./.tack) {};
+  inputs = (import ./.tack) { };
   root = ./.;
-  build = {inherit revision lastModified;};
+  build = { inherit revision lastModified; };
 }

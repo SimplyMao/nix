@@ -1,5 +1,5 @@
 {
-  modules.nixos.desktop = {pkgs, ...}: {
+  modules.nixos.desktop = { pkgs, ... }: {
     programs.niri = {
       enable = true;
       package = pkgs.mao.niri;

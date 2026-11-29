@@ -4,14 +4,16 @@
   config,
   lib,
   ...
-}: let
-  wlib = import "${inputs.wrapper-modules}/lib" {inherit lib;};
+}:
+let
+  wlib = import "${inputs.wrapper-modules}/lib" { inherit lib; };
 
   deferred = lib.types.lazyAttrsOf lib.types.deferredModule;
-in {
+in
+{
   options.wrappers = lib.mkOption {
-    type = lib.types.lazyAttrsOf (wlib.types.subWrapperModuleWith {});
-    default = {};
+    type = lib.types.lazyAttrsOf (wlib.types.subWrapperModuleWith { });
+    default = { };
     description = ''
       Wrapped programs, keyed by the name they are built under. A name starting
       with "_" is a fragment other wrappers import rather than a program, so it
@@ -24,16 +26,15 @@ in {
     readOnly = true;
   };
 
-  config.wrapperModules =
-    deferred.merge
-    options.wrappers.loc
-    options.wrappers.definitionsWithLocations;
+  config.wrapperModules = deferred.merge options.wrappers.loc options.wrappers.definitionsWithLocations;
 
-  config.packages = pkgs:
-    lib.genAttrs
-    (lib.filter (name: !lib.hasPrefix "_" name)
-      (lib.unique (builtins.concatMap
-        (definition: builtins.attrNames definition.value)
-        options.wrappers.definitionsWithLocations)))
-    (name: config.wrappers.${name}.wrap {inherit pkgs;});
+  config.packages =
+    pkgs:
+    lib.genAttrs (lib.filter (name: !lib.hasPrefix "_" name) (
+      lib.unique (
+        builtins.concatMap (
+          definition: builtins.attrNames definition.value
+        ) options.wrappers.definitionsWithLocations
+      )
+    )) (name: config.wrappers.${name}.wrap { inherit pkgs; });
 }

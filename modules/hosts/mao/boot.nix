@@ -1,5 +1,5 @@
 {
-  hosts.mao = {pkgs, ...}: {
+  hosts.mao = { pkgs, ... }: {
     boot = {
       kernelPackages = pkgs.linuxPackages_testing;
 

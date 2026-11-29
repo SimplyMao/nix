@@ -1,25 +1,25 @@
 {
-  wrappers.lf = {
-    wlib,
-    pkgs,
-    ...
-  }: let
-    previewer = pkgs.writeShellScriptBin "pv.sh" ''
-      file=$1
-      w=$2
-      h=$3
+  wrappers.lf =
+    {
+      wlib,
+      pkgs,
+      ...
+    }:
+    let
+      previewer = pkgs.writeShellScriptBin "pv.sh" ''
+        file=$1
+        w=$2
+        h=$3
 
-      if [[ "$( ${pkgs.file}/bin/file -Lb --mime-type "$file")" =~ ^image ]]; then
-          ${pkgs.chafa}/bin/chafa -f sixel -s "''${w}x''${h}" --animate off --polite on "$file"
-          exit 1
-      fi
+        if [[ "$( ${pkgs.file}/bin/file -Lb --mime-type "$file")" =~ ^image ]]; then
+            ${pkgs.chafa}/bin/chafa -f sixel -s "''${w}x''${h}" --animate off --polite on "$file"
+            exit 1
+        fi
 
-      ${pkgs.pistol}/bin/pistol "$file"
-    '';
+        ${pkgs.pistol}/bin/pistol "$file"
+      '';
 
-    conf =
-      pkgs.writeText "config"
-      ''
+      conf = pkgs.writeText "config" ''
         set reverse true
         set preview true
         set sixel true
@@ -67,9 +67,13 @@
 
         setlocal ~/Downloads/ sortby time
       '';
-  in {
-    imports = [wlib.modules.default];
-    package = pkgs.lf;
-    addFlag = ["-config" (toString conf)];
-  };
+    in
+    {
+      imports = [ wlib.modules.default ];
+      package = pkgs.lf;
+      addFlag = [
+        "-config"
+        (toString conf)
+      ];
+    };
 }

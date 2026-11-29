@@ -1,9 +1,10 @@
 {
-  modules.nixos.desktop = {pkgs, ...}: {
+  modules.nixos.desktop = { pkgs, ... }: {
     environment.systemPackages = [
       pkgs.wl-clipboard-rs
       pkgs.playerctl
       pkgs.nautilus
+      pkgs.yazi
       pkgs.sunshine
       pkgs.discord
       pkgs.mpv

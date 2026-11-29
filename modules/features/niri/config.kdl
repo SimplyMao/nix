@@ -87,7 +87,7 @@ blur {
 binds {
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Return { spawn "foot"; }
-    Mod+Y { spawn "foot" "-e" "@lf@"; }
+    Mod+Y { spawn "foot" "-e" "yazi"; }
     Mod+E { spawn "nautilus"; }
     Mod+B { spawn "helium"; }
     Mod+W { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
