@@ -45,7 +45,6 @@
         pkgs.git
         pkgs.ripgrep
         pkgs.fd
-        pkgs.wl-clipboard
       ];
 
       specs.init = {

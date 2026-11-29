@@ -1,13 +1,13 @@
 {
   modules.nixos.desktop = {pkgs, ...}: {
     environment.systemPackages = [
-      pkgs.nautilus
       pkgs.wl-clipboard-rs
       pkgs.playerctl
+      pkgs.nautilus
+      pkgs.sunshine
+      pkgs.discord
       pkgs.mpv
       pkgs.imv
-      pkgs.discord
-      pkgs.cider-2
     ];
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
