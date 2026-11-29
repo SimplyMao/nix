@@ -18,9 +18,5 @@
       };
 
       environment.shells = [ pkgs.mao.environment ];
-
-      security.sudo.extraConfig = ''
-        Defaults pwfeedback
-      '';
     };
 }
