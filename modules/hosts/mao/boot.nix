@@ -11,8 +11,6 @@
           configurationLimit = 5;
         };
       };
-
-      plymouth.enable = true;
     };
 
     programs.appimage.enable = true;
