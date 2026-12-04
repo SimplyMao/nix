@@ -5,6 +5,7 @@
       self.modules.nixos.desktop
 
       self.modules.nixos.gaming
+      self.modules.nixos.eac
 
       ./_hardware.nix
     ];

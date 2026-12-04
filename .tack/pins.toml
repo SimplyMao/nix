@@ -15,3 +15,6 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.helium]
 url = "github:schembriaiden/helium-browser-nix-flake"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx"
