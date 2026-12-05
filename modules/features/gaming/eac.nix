@@ -9,18 +9,8 @@
 
       chaotic.cachyos-eac.enable = true;
 
-      specialisation.eac.configuration.boot.kernelPackages = lib.mkForce (
-        pkgs.linuxPackages_cachyos-eac-bin.extend (
-          _: super: {
-            kernel = super.kernel.overrideAttrs (old: {
-              nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.kmod ];
-              postInstall = (old.postInstall or "") + ''
-                depmod -b "$out" -a ${super.kernel.modDirVersion}
-              '';
-            });
-          }
-        )
-      );
+      specialisation.eac.configuration.boot.kernelPackages =
+        lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
 
       environment.systemPackages = [
         pkgs.sbctl
