@@ -1,8 +1,6 @@
 {
-  hosts.mao = { pkgs, ... }: {
+  hosts.mao = {
     boot = {
-      kernelPackages = pkgs.linuxPackages_testing;
-
       loader = {
         timeout = 2;
         efi.canTouchEfiVariables = true;

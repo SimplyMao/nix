@@ -1,20 +1,25 @@
 { inputs, ... }:
 {
-  nixpkgsOverlays = [ inputs.chaotic.overlays.default ];
+  nixpkgsOverlays = [ inputs.cachyos.overlays.pinned ];
 
   modules.nixos.eac =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
-      imports = [ inputs.chaotic.nixosModules.cachyos-eac ];
-
-      chaotic.cachyos-eac.enable = true;
-
-      specialisation.eac.configuration.boot.kernelPackages =
-        lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
-
-      environment.systemPackages = [
-        pkgs.sbctl
-        pkgs.linux_cachyos-eac-bin.enroll
+      imports = [
+        inputs.cachyos.nixosModules.cachyos-eac
+        inputs.cachyos.nixosModules.epic-eac
       ];
+
+      cachyos-eac.enable = true;
+      services.epic-eac.enable = true;
+
+      nix.settings = {
+        extra-substituters = [ "https://cache.lantian.pub/lantian" ];
+        extra-trusted-public-keys = [
+          "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+        ];
+      };
+
+      environment.systemPackages = [ pkgs.sbctl ];
     };
 }

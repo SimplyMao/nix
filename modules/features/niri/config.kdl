@@ -24,7 +24,7 @@ output "DP-1" {
 output "HDMI-A-1" {
     mode "1920x1080@60"
     scale 1
-    transform "90"
+    transform "normal"
     position x=0 y=0
 }
 prefer-no-csd
