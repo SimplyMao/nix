@@ -6,6 +6,7 @@
       pkgs.nautilus
       pkgs.sunshine
       pkgs.discord
+      pkgs.gpu-screen-recorder-ui
       pkgs.mpv
       pkgs.imv
     ];
