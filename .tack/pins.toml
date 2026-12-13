@@ -10,6 +10,7 @@ url = "github:xddxdd/nix-cachyos-kernel"
 
 [inputs.wrapper-modules]
 url = "github:nix-community/nix-wrapper-modules"
+follows = { nixpkgs = "nixpkgs" }
 
 [inputs.niri]
 url = "github:niri-wm/niri"

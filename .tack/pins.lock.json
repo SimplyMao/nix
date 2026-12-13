@@ -11,9 +11,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "25715fe8483d0eb539599056aebcad2125c2b7de",
-    "narHash": "sha256-vNfYIau/npSHA8NRGLQ+1ORrXh/FVRkg6ZlJc5gD4lA=",
-    "lastModified": 1797066563,
+    "rev": "6ee6809bdeb4bd0d6692c2f5cbb33f4846528edf",
+    "narHash": "sha256-uwd6I8MvvfeJkV25SmemOYOtvr/hP6MgiF80Zs6dubg=",
+    "lastModified": 1797145849,
     "public": true
   },
   "disko": {
@@ -54,9 +54,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "04fdf55b4aaadff729e506ad4ead2809afb6ab96",
-    "narHash": "sha256-0prVQM1fEStnxrBCAERG3LbcqnL9bqAspq660bJvx48=",
-    "lastModified": 1796728926,
+    "rev": "f710da5548a219386a512e2ac041beff943da1ae",
+    "narHash": "sha256-MVKRJsPiwjAXprNHn/MHleSATdbkmkUeQCW67++La0o=",
+    "lastModified": 1797158828,
     "public": true
   }
 }
