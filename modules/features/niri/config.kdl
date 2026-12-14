@@ -27,8 +27,6 @@ output "HDMI-A-1" {
     transform "normal"
     position x=0 y=0
 }
-// Quickshell: bar, launcher, OSD, wallpaper (~/.config/quickshell)
-spawn-at-startup "qs"
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Downloads/Screenshot %Y-%m-%d %H-%M-%S.png"
@@ -80,12 +78,18 @@ window-rule {
     match app-id="(?i)^gay\\.vaskel\\.soteria$"
     block-out-from "screen-capture"
 }
+spawn-at-startup "qs"
+spawn-at-startup "voxtype" "daemon"
 binds {
+    Control_R {
+        press { spawn "voxtype" "record" "start"; }
+        release { spawn "voxtype" "record" "stop"; }
+    }
     Mod+Space { spawn "qs" "ipc" "call" "launcher" "toggle"; }
     Mod+Return { spawn "foot"; }
     Mod+Y { spawn "foot" "-e" "yazi"; }
     Mod+E { spawn "nautilus"; }
-    Mod+B { spawn "helium"; }
+    Mod+B { spawn "helium" "--force-dark-mode"; }
     Mod+W { spawn "qs" "ipc" "call" "wallpaper" "toggle"; }
     Mod+0 { spawn "qs" "ipc" "call" "lock" "lock"; }
     Mod+S { screenshot show-pointer=false; }

@@ -1,5 +1,9 @@
 {
-  modules.nixos.desktop = {
+  modules.nixos.desktop = { pkgs, ... }: {
+    environment.systemPackages = [
+      pkgs.matugen
+    ];
+
     qt = {
       enable = true;
       platformTheme = "qt5ct";
