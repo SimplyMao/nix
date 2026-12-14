@@ -7,7 +7,6 @@
     programs.nix-ld.enable = true;
     nixpkgs.config.allowUnfree = true;
 
-    nix.channel.enable = false;
     nix.optimise.automatic = true;
     documentation.nixos.enable = false;
   };

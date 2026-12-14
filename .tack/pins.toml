@@ -1,21 +1,24 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 
 [inputs.disko]
 url = "github:nix-community/disko"
-follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nixos-core]
+url = "github:manic-systems/nixos-core"
 
 [inputs.cachyos]
 url = "github:xddxdd/nix-cachyos-kernel"
+exclude_follow = ["nixpkgs"]
 
 [inputs.wrapper-modules]
 url = "github:nix-community/nix-wrapper-modules"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.niri]
 url = "github:niri-wm/niri"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.helium]
 url = "github:schembriaiden/helium-browser-nix-flake"
-follows = { nixpkgs = "nixpkgs" }
