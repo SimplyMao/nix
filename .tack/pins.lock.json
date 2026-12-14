@@ -4,7 +4,7 @@
     "disko": "github:nix-community/disko",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "niri": "github:niri-wm/niri",
-    "nixos-core": "github:manic-systems/nixos-core",
+    "nixos-core": "github:manic-systems/nixos-core?rev=af636334b10427b8829ee450901990faafc07b11",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
@@ -21,9 +21,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
-    "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
-    "lastModified": 1796912355,
+    "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+    "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
+    "lastModified": 1797255597,
     "public": true
   },
   "helium": {

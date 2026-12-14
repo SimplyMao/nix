@@ -6,19 +6,16 @@
   build,
   ...
 }:
-let
-  inherit (config) nixpkgsOverlays;
-in
 {
   nixosConfigurations = lib.mapAttrs (
     _: module:
     inputs.nixpkgs.lib.nixosSystem {
       modules = [
         module
+        # Reuse the frame's nixpkgs instance (overlays, allowUnfree and pkgs.mao
+        # already applied) instead of letting nixosSystem evaluate a second one.
         ({ config, ... }: {
-          nixpkgs.overlays = nixpkgsOverlays ++ [
-            (_: _: { inherit (pkgsFor.${config.nixpkgs.hostPlatform.system}) mao; })
-          ];
+          nixpkgs.pkgs = pkgsFor.${config.nixpkgs.hostPlatform.system};
         })
         { system.configurationRevision = build.revision; }
       ];

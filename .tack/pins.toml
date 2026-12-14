@@ -8,7 +8,7 @@ url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
 url = "github:nix-community/disko"
 
 [inputs.nixos-core]
-url = "github:manic-systems/nixos-core"
+url = "github:manic-systems/nixos-core?rev=af636334b10427b8829ee450901990faafc07b11"
 
 [inputs.cachyos]
 url = "github:xddxdd/nix-cachyos-kernel"

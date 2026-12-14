@@ -5,7 +5,6 @@
       "flakes"
     ];
     programs.nix-ld.enable = true;
-    nixpkgs.config.allowUnfree = true;
 
     nix.optimise.automatic = true;
     documentation.nixos.enable = false;
