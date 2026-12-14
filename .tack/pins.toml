@@ -2,7 +2,7 @@
 nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
 
 [inputs.disko]
 url = "github:nix-community/disko"

@@ -5,7 +5,7 @@
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "niri": "github:niri-wm/niri",
     "nixos-core": "github:manic-systems/nixos-core",
-    "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
+    "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
   "cachyos": {
@@ -55,10 +55,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-    "lastModified": 1796840808
+    "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1142429.f56b7191d809/nixexprs.tar.zst?lastModified=1797223575&rev=f56b7191d809249788d7f197f635b2526b860bca",
+    "rev": "f56b7191d809249788d7f197f635b2526b860bca",
+    "narHash": "sha256-D947O4KG/rNLkN6HK1Ug3TnjZgvVfIxMw7gsHMd4BEw=",
+    "lastModified": 1797223575
   },
   "wrapper-modules": {
     "type": "github",

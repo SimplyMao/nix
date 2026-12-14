@@ -7,7 +7,6 @@
 
     environment.systemPackages = [
       pkgs.xwayland-satellite
-      pkgs.gnome-control-center
     ];
   };
 }
