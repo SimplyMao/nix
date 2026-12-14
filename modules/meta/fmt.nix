@@ -8,9 +8,16 @@
 
       ours = lib.fileset.toSource {
         inherit root;
-        fileset = lib.fileset.union (root + "/statix.toml") (
+        fileset = lib.fileset.union (root + "/nib.toml") (
           lib.fileset.difference (lib.fileset.fileFilter (file: file.hasExt "nix") root) (root + "/.tack")
         );
+      };
+
+      # nib also needs .tack/default.nix, or it flags `import ./.tack` as a
+      # missing path. nib.toml skips linting it.
+      lintSrc = lib.fileset.toSource {
+        inherit root;
+        fileset = lib.fileset.union (lib.fileset.fromSource ours) (root + "/.tack/default.nix");
       };
     in
     {
@@ -32,14 +39,17 @@
       nix-lint =
         pkgs.runCommand "nix-lint-check"
           {
-            nativeBuildInputs = [ pkgs.statix ];
+            nativeBuildInputs = [
+              pkgs.mao.nib
+              pkgs.nix
+            ];
           }
           ''
-            cd ${ours}
-            if ! statix check . 2>&1; then
+            cd ${lintSrc}
+            if ! nib check . 2>&1; then
               echo
-              echo "Nix files have statix warnings. Fix with:"
-              echo "  statix fix ."
+              echo "Nix files have nib warnings. Fix with:"
+              echo "  nib check --fix ."
               exit 1
             fi
             touch $out

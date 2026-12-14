@@ -3,8 +3,9 @@
     "cachyos": "github:xddxdd/nix-cachyos-kernel",
     "disko": "github:nix-community/disko",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
+    "nib": "github:manic-systems/nib",
     "niri": "github:niri-wm/niri",
-    "nixos-core": "github:manic-systems/nixos-core?rev=af636334b10427b8829ee450901990faafc07b11",
+    "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
@@ -33,6 +34,16 @@
     "rev": "7f83f596613003e1ab4c2d5e9fda4dbf1de7ed2b",
     "narHash": "sha256-CD0mapqB8+KV09PjqG447+4SVVroYr42o04B1sIIm14=",
     "lastModified": 1796983410,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "763e0d3051092dfe26f9acca4ad96f1053b4b23d",
+    "narHash": "sha256-AeDKL+IXK1RG6pwOpKAuWwmRaJpqEbEhrsQ1fa2j9UI=",
+    "lastModified": 1797259162,
+    "archive": null,
     "public": true
   },
   "niri": {

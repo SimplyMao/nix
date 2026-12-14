@@ -133,6 +133,7 @@
         config = ''
           vim.lsp.config("qmlls", {
             cmd = { "qmlls", "-E" },
+            filetypes = { "qml" },
           })
           vim.lsp.enable("qmlls")
         '';
@@ -167,11 +168,21 @@
     {
       imports = [ wlib.wrapperModules.neovim ];
 
-      runtimePkgs = [ pkgs.nil ];
+      runtimePkgs = [
+        pkgs.mao.nib
+        pkgs.nixfmt
+      ];
 
       specs.nix = {
         data = [ pkgs.vimPlugins.nvim-lspconfig ];
-        config = ''vim.lsp.enable("nil_ls")'';
+        config = ''
+          vim.lsp.config("nib", {
+            cmd = { "nib", "lsp" },
+            filetypes = { "nix" },
+            root_markers = { "nib.toml", "flake.nix", ".git" },
+          })
+          vim.lsp.enable("nib")
+        '';
       };
     };
 

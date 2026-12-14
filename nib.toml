@@ -1,0 +1,6 @@
+[format]
+command = "nixfmt"
+
+[[lint.overrides]]
+paths = [".tack/**"]
+ignore = ["all"]
