@@ -1,6 +1,5 @@
 {
   modules.nixos.desktop = {
-    # Qt apps read Noctalia's generated palette through qt5ct/qt6ct
     qt = {
       enable = true;
       platformTheme = "qt5ct";

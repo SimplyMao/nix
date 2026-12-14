@@ -41,14 +41,13 @@ modules/
 │   ├── session.nix           # polkit, firmware, graphics, disks (fstrim, udisks, fwupd)
 │   ├── keyring.nix           # oo7 secret service, unlocked at login; git + libsecret
 │   ├── ly.nix                # login screen
-│   ├── desktop-tools.nix     # desktop apps + Sunshine game streaming
+│   ├── desktop-tools.nix     # desktop apps (incl. Quickshell) + Sunshine game streaming
 │   ├── helium.nix            # Helium browser
 │   ├── _keyd.nix             # caps lock = meta/esc (disabled: leading `_`)
 │   ├── foot/                 # foot.nix = the wrapper, nixos.nix = system side
 │   ├── niri/                 # niri.nix = the wrapper, nixos.nix = session; + config.kdl
 │   ├── neovim/               # neovim.nix + lsp.nix wrappers; lua/ is the config
 │   ├── gaming/               # gaming.nix = steam etc., eac.nix = cachyos EAC kernel
-│   ├── noctalia.nix          # Noctalia shell from nixpkgs (bar, launcher, notifications, wallpaper)
 │   ├── pipewire.nix
 │   ├── fonts.nix
 │   └── dark-mode.nix         # GTK/libadwaita apps prefer dark mode (dconf)
@@ -84,7 +83,7 @@ and a host imports the profiles it wants (`hosts/mao/mao.nix`):
 | profile    | what's in it                                                      |
 | ---------- | ----------------------------------------------------------------- |
 | `base`     | user + login shell, bash, nix, nh, memory, nixos-core             |
-| `desktop`  | niri, ly, noctalia, foot, pipewire, keyring, session, locale, fonts, dark mode, helium, sunshine, apps |
+| `desktop`  | niri, ly, quickshell, foot, pipewire, keyring, session, locale, fonts, dark mode, helium, sunshine, apps |
 | `gaming`   | steam, gamemode, faugus-launcher                                  |
 | `eac`      | CachyOS EAC kernel + Epic EAC support (Fortnite via faugus), its binary cache, sbctl |
 
@@ -168,8 +167,8 @@ The niri keyboard layout (`xkb`) in `modules/features/niri/config.kdl` is `se`.
 
 ### Wallpaper
 
-Press `Mod+W` to open the Noctalia wallpaper panel (point it at `~/nix/walls`),
-or run `noctalia msg wallpaper-set /path/to/image`.
+Press `Mod+W` to open the Quickshell wallpaper picker (it reads `~/nix/walls`),
+or run `qs ipc call wallpaper set /path/to/image` (or `... wallpaper random`).
 
 ## Rebuilding
 
