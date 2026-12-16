@@ -8,8 +8,6 @@
       ...
     }:
     {
-      imports = [ wrapperModules._dynamic ];
-
       options = {
         initLua = lib.mkOption {
           type = wlib.types.stringable;
@@ -18,24 +16,11 @@
             fileset = lib.fileset.difference ./. (lib.fileset.fileFilter (f: f.hasExt "nix") ./.);
           };
         };
-        dynamicInitLua = lib.mkOption {
-          type = lib.types.either wlib.types.stringable lib.types.luaInline;
-          default = lib.generators.mkLuaInline ''
-            (function()
-              local directory = (vim.env.NIXCONF_ROOT or (vim.uv.os_homedir() .. '/nix')) .. '/modules/features/neovim'
-              if vim.fn.filereadable(directory .. '/lua/init.lua') == 1 then
-                return directory
-              end
-              return ${lib.generators.toLua { } (toString config.initLua)}
-            end)()
-          '';
-        };
       };
 
       config = {
         settings.aliases = [ "vi" ];
-        settings.config_directory =
-          if config.dynamicMode then config.dynamicInitLua else toString config.initLua;
+        settings.config_directory = toString config.initLua;
 
         hosts.python3.nvim-host.enable = false;
         hosts.node.nvim-host.enable = false;
@@ -85,17 +70,7 @@
     imports = [
       wlib.wrapperModules.neovim
       wrapperModules._neovim-main
-      wrapperModules._neovim-lua
-      wrapperModules._neovim-nix
-    ];
-  };
-
-  wrappers.neovimDynamic = { wlib, ... }: {
-    imports = [
-      wlib.wrapperModules.neovim
-      wrapperModules._neovim-main
       wrapperModules._neovim-allServers
     ];
-    dynamicMode = true;
   };
 }

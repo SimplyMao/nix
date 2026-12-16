@@ -1,37 +1,24 @@
-local g = vim.g
-local o = vim.opt
-
-g.mapleader = " "
-
-o.number = true
-o.relativenumber = true
-o.confirm = true
-o.cmdheight = 0
-o.clipboard = "unnamedplus"
-
-o.undofile = true
-
-o.ignorecase = true
-o.smartcase = true
-o.hlsearch = true
-o.incsearch = true
-
-o.wrap = false
-o.tabstop = 4
-o.shiftwidth = 4
-o.expandtab = true
-
-o.scrolloff = 9
-o.cursorline = true
-o.signcolumn = "yes"
-o.laststatus = 3
-o.splitbelow = true
-o.splitright = true
-o.winborder = "single"
-o.pumheight = 16
-o.updatetime = 300
-
-o.mouse = "a"
-
-o.langmap =
-    [[ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz]]
+vim.g.mapleader = " "
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.confirm = true
+vim.o.cmdheight = 0
+vim.o.clipboard = "unnamedplus"
+vim.o.undofile = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.incsearch = true
+vim.o.wrap = false
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.expandtab = true
+vim.o.scrolloff = 9
+vim.o.cursorline = true
+vim.o.signcolumn = "yes"
+vim.o.laststatus = 3
+vim.o.splitbelow = true
+vim.o.splitright = true
+vim.o.winborder = "single"
+vim.o.pumheight = 16
+vim.o.updatetime = 300
+vim.o.mouse = "a"

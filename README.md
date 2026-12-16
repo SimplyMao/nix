@@ -30,8 +30,7 @@ modules/
 │   ├── fmt.nix               # `nix fmt` (nixfmt-tree) + format/lint checks
 │   └── module-names.nix      # check: every profile is used by some host
 ├── contracts/                # options features share
-│   ├── user.nix              # preferences.user.name (default "mao")
-│   └── dynamic-mode.nix      # wrappers._dynamic: read config live from ~/nix instead of the store
+│   └── user.nix              # preferences.user.name (default "mao")
 ├── features/                 # one thing per file or folder
 │   ├── bash.nix, users.nix, locale.nix, nix.nix, nh.nix, ...
 │   ├── nixos-core.nix        # manic-systems/nixos-core
@@ -96,16 +95,15 @@ A program with its config baked in is declared as `wrappers.<name>` (using
 [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)) and shows up
 as `pkgs.mao.<name>` in every module and as `packages.x86_64-linux.<name>`, e.g.
 `nix run .#neovim`. Names starting with `_` are fragments other wrappers import
-(e.g. `_neovim-lua`, `_dynamic`) and aren't built as packages.
+(e.g. `_neovim-lua`) and aren't built as packages.
 
-`neovim` is the store-only build with Lua and Nix language servers. `neovimDynamic`
-(the one on your PATH) has every language server and reads `modules/features/neovim/lua`
-live from `~/nix` (or `$NIXCONF_ROOT`), so config edits apply without a rebuild.
+`neovim` ships every language server and has its Lua config copied into the store, so
+edits under `modules/features/neovim/lua` take effect only after a rebuild.
 
 ### The environment shell
 
 Your login shell is `pkgs.mao.environment` (`features/environment.nix`): bash with
-neovim (`neovimDynamic`), jj, jjui, yazi, aria2, nitch, tack and claude-code on its PATH,
+neovim, jj, jjui, yazi, aria2, nitch, tack and claude-code on its PATH,
 and `EDITOR`/`VISUAL` set to nvim. Command line tools go in its `tools` list instead of
 `environment.systemPackages`. The prompt is in `features/bash.nix`.
 

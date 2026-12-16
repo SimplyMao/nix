@@ -70,7 +70,7 @@
     }:
     let
       tomlFormat = pkgs.formats.toml { };
-      editor = lib.getExe pkgs.mao.neovimDynamic;
+      editor = lib.getExe pkgs.mao.neovim;
       allRevset = "all()";
       mineRevset = "present(@) | ancestors(mine() & mutable(), 2) | present(trunk())";
     in

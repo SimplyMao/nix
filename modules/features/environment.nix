@@ -8,7 +8,7 @@
     }:
     let
       tools = [
-        pkgs.mao.neovimDynamic
+        pkgs.mao.neovim
         pkgs.claude-code
         pkgs.mao.jujutsu
         pkgs.mao.jjui
@@ -29,7 +29,7 @@
             . /etc/set-environment
           fi
           export PATH="${lib.makeBinPath tools}:$PATH"
-          export EDITOR="${lib.getExe pkgs.mao.neovimDynamic}"
+          export EDITOR="${lib.getExe pkgs.mao.neovim}"
           export VISUAL="$EDITOR"
         ''
       ];
