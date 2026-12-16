@@ -45,11 +45,7 @@
           data = [
             pkgs.vimPlugins.lz-n
             pkgs.vimPlugins.nvim-lspconfig
-            pkgs.vimPlugins.nvim-treesitter.withAllGrammars
-            pkgs.vimPlugins.mini-icons
             pkgs.vimPlugins.alpha-nvim
-
-            pkgs.vimPlugins.colorful-menu-nvim
             pkgs.vimPlugins.blink-cmp
           ];
         };
@@ -57,6 +53,9 @@
         specs.lazyPlugins = {
           lazy = true;
           data = [
+            pkgs.vimPlugins.nvim-treesitter.withAllGrammars
+            pkgs.vimPlugins.mini-icons
+            pkgs.vimPlugins.colorful-menu-nvim
             pkgs.vimPlugins.blink-pairs
             pkgs.vimPlugins.flash-nvim
             pkgs.vimPlugins.fzf-lua
