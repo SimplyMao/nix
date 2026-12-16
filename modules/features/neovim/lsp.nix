@@ -53,7 +53,6 @@
       specs.lua = {
         data = [
           pkgs.vimPlugins.nvim-lspconfig
-          pkgs.vimPlugins.blink-cmp
         ];
         config = ''vim.lsp.enable("lua_ls")'';
       };
