@@ -18,11 +18,7 @@ return {
             "\n"
         )
         dashboard.section.buttons.val = {
-            dashboard.button(
-                "f",
-                "λ > Find File",
-                "<cmd>FFFFind<cr>"
-            ),
+            dashboard.button("f", "λ > Find File", "<cmd>FFFFind<cr>"),
             dashboard.button("n", "λ > New File", "<cmd>ene | startinsert<cr>"),
             dashboard.button("q", "λ > Quit", "<cmd>qa<cr>"),
         }

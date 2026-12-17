@@ -21,4 +21,5 @@ vim.o.splitright = true
 vim.o.winborder = "single"
 vim.o.pumheight = 16
 vim.o.updatetime = 300
+vim.o.termguicolors = true
 vim.o.mouse = "a"

@@ -13,8 +13,6 @@
         );
       };
 
-      # nib also needs .tack/default.nix, or it flags `import ./.tack` as a
-      # missing path. nib.toml skips linting it.
       lintSrc = lib.fileset.toSource {
         inherit root;
         fileset = lib.fileset.union (lib.fileset.fromSource ours) (root + "/.tack/default.nix");

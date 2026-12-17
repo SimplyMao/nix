@@ -22,7 +22,6 @@
           hotkey.enabled = false;
           whisper = {
             model = "large-v3-turbo";
-            # Restrict auto-detection to these, so short phrases aren't misread.
             language = [
               "sv"
               "en"
