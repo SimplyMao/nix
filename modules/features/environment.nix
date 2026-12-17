@@ -14,7 +14,6 @@
         pkgs.mao.jjui
         pkgs.aria2
         pkgs.nitch
-        pkgs.yazi
         pkgs.tack
       ];
     in

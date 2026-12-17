@@ -4,8 +4,8 @@
       pkgs.gpu-screen-recorder-ui
       pkgs.wl-clipboard-rs
       pkgs.quickshell
+      pkgs.localsend
       pkgs.playerctl
-      pkgs.nautilus
       pkgs.discord
       pkgs.mpv
       pkgs.imv

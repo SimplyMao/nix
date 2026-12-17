@@ -3,6 +3,7 @@
     programs.niri = {
       enable = true;
       package = pkgs.mao.niri;
+      useNautilus = false;
     };
 
     environment.systemPackages = [

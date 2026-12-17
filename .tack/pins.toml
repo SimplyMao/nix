@@ -2,7 +2,7 @@
 nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 group = "system"
 
 [inputs.disko]
@@ -28,6 +28,10 @@ group = "desktop"
 
 [inputs.helium]
 url = "github:schembriaiden/helium-browser-nix-flake"
+group = "desktop"
+
+[inputs.flea]
+url = "github:thisisgm/flea"
 group = "desktop"
 
 [inputs.nib]

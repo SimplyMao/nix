@@ -103,7 +103,7 @@ edits under `modules/features/neovim/lua` take effect only after a rebuild.
 ### The environment shell
 
 Your login shell is `pkgs.mao.environment` (`features/environment.nix`): bash with
-neovim, jj, jjui, yazi, aria2, nitch, tack and claude-code on its PATH,
+neovim, jj, jjui, aria2, nitch, tack and claude-code on its PATH,
 and `EDITOR`/`VISUAL` set to nvim. Command line tools go in its `tools` list instead of
 `environment.systemPackages`. The prompt is in `features/bash.nix`.
 
