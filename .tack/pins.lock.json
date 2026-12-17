@@ -32,10 +32,12 @@
     "type": "github",
     "owner": "thisisgm",
     "repo": "flea",
-    "rev": "b21b9eb6e54972bf350712035f4d27d60fcc85a1",
-    "narHash": "sha256-dGr3hNvZYxz1IYi0M9+tWW0xa0b/kT+8oS/44fB0ZD8=",
-    "lastModified": 1797523668,
-    "public": true
+    "rev": "1965db2e02e114a6b401c1e28d9ff7e8acec0cd5",
+    "narHash": "sha256-WQhTbWL+4O6yHtvp68eDwtWv70mB2TC7B2u2YB/QeWM=",
+    "lastModified": 1797464053,
+    "public": true,
+    "tag": "v0.5.1",
+    "version": "0.5.1"
   },
   "helium": {
     "type": "github",

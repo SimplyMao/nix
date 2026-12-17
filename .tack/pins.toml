@@ -30,11 +30,12 @@ group = "desktop"
 url = "github:schembriaiden/helium-browser-nix-flake"
 group = "desktop"
 
-[inputs.flea]
-url = "github:thisisgm/flea"
-group = "desktop"
-
 [inputs.nib]
 url = "github:manic-systems/nib"
 group = "desktop"
 type = "fetch"
+
+[inputs.flea]
+url = "github:thisisgm/flea"
+tag = "v{version}"
+group = "desktop"

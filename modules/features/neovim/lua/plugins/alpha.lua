@@ -21,7 +21,7 @@ return {
             dashboard.button(
                 "f",
                 "λ > Find File",
-                "<cmd>FzfLua files<cr>"
+                "<cmd>FFFFind<cr>"
             ),
             dashboard.button("n", "λ > New File", "<cmd>ene | startinsert<cr>"),
             dashboard.button("q", "λ > Quit", "<cmd>qa<cr>"),

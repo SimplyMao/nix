@@ -30,7 +30,6 @@
           pkgs.git
           pkgs.ripgrep
           pkgs.fd
-          pkgs.fzf
         ];
 
         specs.init = {
@@ -56,7 +55,7 @@
             pkgs.vimPlugins.mini-icons
             pkgs.vimPlugins.blink-pairs
             pkgs.vimPlugins.flash-nvim
-            pkgs.vimPlugins.fzf-lua
+            pkgs.vimPlugins.fff-nvim
             pkgs.vimPlugins.mini-files
           ];
         };

@@ -6,14 +6,12 @@
       pkgs.quickshell
       pkgs.localsend
       pkgs.playerctl
-      pkgs.discord
       pkgs.mpv
       pkgs.imv
     ];
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-    # Lets the Quickshell lock screen check your password (/etc/pam.d/quickshell)
     security.pam.services.quickshell = { };
   };
 }
