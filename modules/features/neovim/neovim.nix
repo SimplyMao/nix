@@ -69,4 +69,8 @@
       wrapperModules._neovim-allServers
     ];
   };
+
+  modules.nixos.desktop = { pkgs, ... }: {
+    environment.systemPackages = [ pkgs.mao.neovim ];
+  };
 }

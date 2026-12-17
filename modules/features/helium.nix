@@ -1,7 +1,20 @@
 { inputs, ... }: {
   nixpkgsOverlays = [ inputs.helium.overlays.default ];
 
+  wrappers.helium =
+    { wlib, pkgs, ... }:
+    {
+      imports = [ wlib.modules.default ];
+      package = pkgs.helium;
+      flagSeparator = "=";
+      flags = {
+        "--force-dark-mode" = true;
+        "--enable-quic" = true;
+        "--enable-features" = "MiddleClickAutoscroll,WebContentsForceDark";
+      };
+    };
+
   modules.nixos.desktop = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.helium ];
+    environment.systemPackages = [ pkgs.mao.helium ];
   };
 }
