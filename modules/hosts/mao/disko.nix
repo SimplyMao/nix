@@ -17,10 +17,7 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [
-                  "fmask=0077"
-                  "dmask=0077"
-                ];
+                mountOptions = [ "umask=0077" ];
               };
             };
             root = {
@@ -29,7 +26,6 @@
               content = {
                 type = "filesystem";
                 format = "xfs";
-                extraArgs = [ "-f" ];
                 mountpoint = "/";
                 mountOptions = [ "noatime" ];
               };

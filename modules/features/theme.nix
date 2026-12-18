@@ -1,11 +1,17 @@
 {
-  programs.dconf = {
-    enable = true;
-    profiles.user.databases = [
-      {
-        lockAll = false;
-        settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-      }
-    ];
+  modules.nixos.desktop = { pkgs, ... }: {
+    environment.systemPackages = [ pkgs.adw-gtk3 ];
+
+    programs.dconf = {
+      enable = true;
+      profiles.user.databases = [
+        {
+          settings."org/gnome/desktop/interface" = {
+            color-scheme = "prefer-dark";
+            gtk-theme = "adw-gtk3-dark";
+          };
+        }
+      ];
+    };
   };
 }

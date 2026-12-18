@@ -5,7 +5,6 @@
 
     environment.systemPackages = [
       pkgs.faugus-launcher
-      pkgs.epic-games-launcher
     ];
   };
 }

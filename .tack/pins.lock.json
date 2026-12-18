@@ -32,12 +32,12 @@
     "type": "github",
     "owner": "thisisgm",
     "repo": "flea",
-    "rev": "1965db2e02e114a6b401c1e28d9ff7e8acec0cd5",
-    "narHash": "sha256-WQhTbWL+4O6yHtvp68eDwtWv70mB2TC7B2u2YB/QeWM=",
-    "lastModified": 1797464053,
+    "rev": "04f9ebb138bfcb683d4a295a9ee6002121662a48",
+    "narHash": "sha256-fvTufpOsScrN0LMtQkY4RJ4CkojMyvMvB11uDn98tbo=",
+    "lastModified": 1797615979,
     "public": true,
-    "tag": "v0.5.1",
-    "version": "0.5.1"
+    "tag": "v0.5.2",
+    "version": "0.5.2"
   },
   "helium": {
     "type": "github",
@@ -62,9 +62,9 @@
     "type": "github",
     "owner": "niri-wm",
     "repo": "niri",
-    "rev": "9f38f6829e238458302afb3b998f6e7b6ffd0879",
-    "narHash": "sha256-8AHiHIVkSlkXUxPfgHPbrDoSuJT3D1qF3yXzf7vFiKo=",
-    "lastModified": 1797585441,
+    "rev": "042784b74fa9bcdb94818cd16d65a983981694e9",
+    "narHash": "sha256-N5hGbYFRQ2DmlS5fSRsBRCTv/yV5cqJmn9XjEq9Y8OQ=",
+    "lastModified": 1797619936,
     "public": true
   },
   "nixos-core": {

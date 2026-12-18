@@ -12,6 +12,7 @@
         pkgs.claude-code
         pkgs.mao.jujutsu
         pkgs.mao.jjui
+        pkgs.swaybg
         pkgs.aria2
         pkgs.nitch
         pkgs.tack
