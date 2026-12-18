@@ -27,26 +27,11 @@
               name = "root";
               size = "100%";
               content = {
-                type = "btrfs";
+                type = "filesystem";
+                format = "xfs";
                 extraArgs = [ "-f" ];
-                subvolumes = {
-                  "/root" = {
-                    mountpoint = "/";
-                    mountOptions = [
-                      "subvol=root"
-                      "noatime"
-                      "compress=zstd:1"
-                    ];
-                  };
-                  "/nix" = {
-                    mountpoint = "/nix";
-                    mountOptions = [
-                      "subvol=nix"
-                      "noatime"
-                      "compress=zstd:1"
-                    ];
-                  };
-                };
+                mountpoint = "/";
+                mountOptions = [ "noatime" ];
               };
             };
           };

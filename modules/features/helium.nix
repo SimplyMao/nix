@@ -10,7 +10,7 @@
       flags = {
         "--force-dark-mode" = true;
         "--enable-quic" = true;
-        "--enable-features" = "MiddleClickAutoscroll,WebContentsForceDark";
+        "--enable-features" = "WaylandWindowDecorations,HeliumMiddleClickAutoscroll,WebContentsForceDark";
       };
     };
 
