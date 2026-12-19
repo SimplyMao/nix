@@ -131,7 +131,11 @@
         data = [ pkgs.vimPlugins.nvim-lspconfig ];
         config = ''
           vim.lsp.config("qmlls", {
-            cmd = { "qmlls", "-E" },
+            cmd = {
+              "qmlls", "-E",
+              "-I", "${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml",
+              "-I", "${pkgs.quickshell}/lib/qt-6/qml",
+            },
             filetypes = { "qml" },
           })
           vim.lsp.enable("qmlls")

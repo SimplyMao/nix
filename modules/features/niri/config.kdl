@@ -79,19 +79,18 @@ window-rule {
     block-out-from "screen-capture"
 }
 spawn-at-startup "qs"
+spawn-at-startup "swaybg" "-i" "/home/mao/nix/walls/wave.png"
 spawn-at-startup "voxtype" "daemon"
 binds {
     Control_R {
         press { spawn "voxtype" "record" "start"; }
         release { spawn "voxtype" "record" "stop"; }
     }
-    Mod+Space { spawn "qs" "ipc" "call" "launcher" "toggle"; }
+    Mod+Space { spawn "qs" "ipc" "call" "menu" "toggle"; }
     Mod+Return { spawn "foot"; }
     Mod+Y { spawn "foot" "nvim"; }
     Mod+E { spawn "flea"; }
     Mod+B { spawn "helium"; }
-    Mod+W { spawn "qs" "ipc" "call" "wallpaper" "toggle"; }
-    Mod+0 { spawn "qs" "ipc" "call" "lock" "lock"; }
     Mod+S { screenshot show-pointer=false; }
 
     Mod+O repeat=false { toggle-overview; }

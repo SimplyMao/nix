@@ -1,6 +1,8 @@
 {
   modules.nixos.desktop = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.adw-gtk3 ];
+    environment.systemPackages = [
+      pkgs.adw-gtk3
+    ];
 
     programs.dconf = {
       enable = true;
