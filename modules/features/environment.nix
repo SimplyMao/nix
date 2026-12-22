@@ -11,7 +11,9 @@
         pkgs.mao.neovim
         pkgs.claude-code
         pkgs.mao.jujutsu
+        pkgs.mao.git
         pkgs.mao.jjui
+        pkgs.mao.nh
         pkgs.swaybg
         pkgs.aria2
         pkgs.nitch

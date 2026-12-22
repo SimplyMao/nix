@@ -32,14 +32,15 @@ modules/
 ├── contracts/                # options features share
 │   └── user.nix              # preferences.user.name (default "mao")
 ├── features/                 # one thing per file or folder
-│   ├── bash.nix, users.nix, locale.nix, nix.nix, nh.nix, ...
+│   ├── bash.nix, users.nix, locale.nix, nix.nix, ...
 │   ├── nixos-core.nix        # manic-systems/nixos-core
 │   ├── environment.nix       # your login shell: bash with the CLI tools on its PATH
 │   ├── jj.nix                # jj + jjui, wrapped with their config
 │   ├── memory.nix            # zram + systemd-oomd + journald size limits
 │   ├── session.nix           # firmware, graphics, polkit agent (soteria), disks (udisks, gvfs), fwupd
 │   ├── keyring.nix           # oo7 secret service, unlocked at login
-│   ├── git.nix               # git, credentials through libsecret (oo7)
+│   ├── git.nix               # git wrapper (used by jj), credentials through libsecret (oo7)
+│   ├── nh.nix                # nh wrapper, NH_FLAKE defaults to ~/nix
 │   ├── network.nix           # NetworkManager, DNS (Cloudflare), firewall (off)
 │   ├── ly.nix                # login screen
 │   ├── desktop-tools.nix     # desktop apps (incl. Quickshell), NIXOS_OZONE_WL
@@ -51,10 +52,9 @@ modules/
 │   ├── neovim/               # neovim.nix + lsp.nix wrappers; lua/ is the config (on PATH via environment.nix)
 │   ├── gaming/               # gaming.nix = steam etc., eac.nix = cachyos EAC kernel
 │   ├── pipewire.nix
-│   ├── fonts.nix
 │   ├── flea.nix              # flea file manager + LocalSend
 │   ├── nib.nix               # the nib package
-│   └── theme.nix             # adw-gtk3, GTK/libadwaita apps prefer dark mode (dconf)
+│   └── theme/                # fonts.nix = fonts + fontconfig defaults, gtk.nix = adw-gtk3, dark mode (dconf)
 └── hosts/
     └── mao/
         ├── mao.nix           # which profiles this machine gets, hostname, appimage, stateVersion
@@ -85,8 +85,8 @@ and a host imports the profiles it wants (`hosts/mao/mao.nix`):
 
 | profile    | what's in it                                                      |
 | ---------- | ----------------------------------------------------------------- |
-| `base`     | user + login shell, bash, nix, nh, memory, network, nixos-core    |
-| `desktop`  | niri, ly, quickshell, foot, pipewire, keyring, git, session, locale, fonts, theme, helium, voxtype, flea, apps |
+| `base`     | user + login shell, bash, nix, memory, network, nixos-core        |
+| `desktop`  | niri, ly, quickshell, foot, pipewire, keyring, session, locale, fonts, theme, helium, voxtype, flea, apps |
 | `gaming`   | steam, gamemode, faugus-launcher                                  |
 | `eac`      | CachyOS EAC kernel + Epic EAC support (Fortnite via faugus), its binary cache, sbctl |
 
@@ -107,7 +107,7 @@ edits under `modules/features/neovim/lua` take effect only after a rebuild.
 ### The environment shell
 
 Your login shell is `pkgs.mao.environment` (`features/environment.nix`): bash with
-neovim, jj, jjui, aria2, nitch, tack and claude-code on its PATH,
+neovim, jj, jjui, git, nh, aria2, nitch, tack and claude-code on its PATH,
 and `EDITOR`/`VISUAL` set to nvim. Command line tools go in its `tools` list instead of
 `environment.systemPackages`. The prompt is in `features/bash.nix`.
 
@@ -174,7 +174,8 @@ The first time, from this directory:
 sudo nixos-rebuild switch --flake .#mao
 ```
 
-After that, `nh os switch` works from anywhere.
+After that, `nh os switch` works from anywhere. nh's wrapper points it at `~/nix`; set
+`NH_FLAKE` to use a checkout somewhere else.
 
 ### Updating
 
