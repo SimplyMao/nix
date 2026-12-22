@@ -16,8 +16,6 @@
 
       xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7";
 
-      environment.systemPackages = [ pkgs.oo7 ];
-
       programs.git = {
         enable = true;
         package = pkgs.gitFull;
