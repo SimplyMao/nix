@@ -2,9 +2,7 @@
   modules.nixos.base = {
     environment.localBinInPath = true;
 
-    programs.bash = {
-      enable = true;
-      promptInit = ''
+    programs.bash.promptInit = ''
         PS1='\w λ '
       '';
     };
