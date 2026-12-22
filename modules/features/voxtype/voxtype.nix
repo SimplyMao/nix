@@ -42,10 +42,4 @@
         flags."-c" = tomlFormat.generate "voxtype-config.toml" config.settings;
       };
     };
-
-  modules.nixos.desktop =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = [ pkgs.mao.voxtype ];
-    };
 }

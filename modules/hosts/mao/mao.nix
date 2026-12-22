@@ -12,6 +12,11 @@
 
     networking.hostName = "mao";
 
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+
     system.stateVersion = "26.05";
   };
 }

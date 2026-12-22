@@ -1,5 +1,5 @@
 {
-  hosts.mao = {
+  modules.nixos.base = {
     networking = {
       firewall.enable = false;
       networkmanager = {

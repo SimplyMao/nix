@@ -5,7 +5,7 @@
     "flea": "github:thisisgm/flea",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "nib": "github:manic-systems/nib",
-    "niri": "github:niri-wm/niri",
+    "niri": "github:epireyn/niri-flake",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
@@ -14,18 +14,18 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "cd6730c07eab26c13c4f62755ed25b9c66263085",
-    "narHash": "sha256-nkK7C3q/sobXGHkqxXOHxdOxSFHlIlihbC1OWzNNaIs=",
-    "lastModified": 1797629261,
+    "rev": "578f740f7a010b16e39d9d65ee238b027a17df41",
+    "narHash": "sha256-9g4RHYpSFoUvbZpYFAPHGZjhkjk67ScandYE+58MiNQ=",
+    "lastModified": 1797897492,
     "public": true
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
-    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
-    "lastModified": 1797487853,
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
     "public": true
   },
   "flea": {
@@ -52,19 +52,19 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "f125d9b480c4eed05818b0d46ac0b846a9c6dccc",
-    "narHash": "sha256-JscPs5MdNpqWLRn67b/zvvhkRn2b5ndTAkOsg6F0l4c=",
-    "lastModified": 1797540559,
+    "rev": "32072c2a0a1e947b7e3038d6922d50127850aba5",
+    "narHash": "sha256-WmdnI1mjPavnaz3t1b0GQbAES8FELY3RfesWwLmbfP8=",
+    "lastModified": 1797975575,
     "archive": null,
     "public": true
   },
   "niri": {
     "type": "github",
-    "owner": "niri-wm",
-    "repo": "niri",
-    "rev": "5e10102d8fb6c0273ac4993cf025c094972d601e",
-    "narHash": "sha256-SuBL/9I0OG7dN4e88aXGN/vrXq1u9ndENz5Dd8d6alM=",
-    "lastModified": 1797667636,
+    "owner": "epireyn",
+    "repo": "niri-flake",
+    "rev": "cc44e0e4131edbb499c98e518dd47b2f568deddd",
+    "narHash": "sha256-Tro0agvhlE8RF8ArjAwKZEYJgXwSrPqDnwZVi/ZxOM8=",
+    "lastModified": 1797958407,
     "public": true
   },
   "nixos-core": {

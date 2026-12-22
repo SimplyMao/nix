@@ -4,8 +4,8 @@
       pkgs.adw-gtk3
     ];
 
+    # dconf itself is enabled by programs.niri
     programs.dconf = {
-      enable = true;
       profiles.user.databases = [
         {
           settings."org/gnome/desktop/interface" = {

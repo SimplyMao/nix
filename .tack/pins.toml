@@ -22,10 +22,6 @@ group = "system"
 url = "github:nix-community/nix-wrapper-modules"
 group = "system"
 
-[inputs.niri]
-url = "github:niri-wm/niri"
-group = "desktop"
-
 [inputs.helium]
 url = "github:schembriaiden/helium-browser-nix-flake"
 group = "desktop"
@@ -38,4 +34,9 @@ type = "fetch"
 [inputs.flea]
 url = "github:thisisgm/flea"
 tag = "v{version}"
+group = "desktop"
+
+[inputs.niri]
+url = "github:epireyn/niri-flake"
+exclude_follow = ["nixpkgs"]
 group = "desktop"

@@ -13,6 +13,7 @@
           serif = [ "Lora" ];
         };
         hinting.enable = false;
+        subpixel.lcdfilter = "none";
       };
     };
   };

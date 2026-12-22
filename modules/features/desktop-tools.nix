@@ -5,6 +5,7 @@
       pkgs.wl-clipboard-rs
       pkgs.quickshell
       pkgs.playerctl
+      pkgs.brightnessctl
       pkgs.mpv
       pkgs.imv
     ];
