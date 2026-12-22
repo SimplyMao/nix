@@ -1,6 +1,5 @@
 {
   modules.nixos.desktop = {
-    security.polkit.enable = true;
     security.soteria.enable = true;
 
     hardware = {
@@ -13,7 +12,6 @@
     };
 
     services = {
-      fstrim.enable = true;
       fwupd.enable = true;
       gvfs.enable = true;
       udisks2.enable = true;
