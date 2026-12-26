@@ -24,7 +24,8 @@
   ];
 
   hardware = {
-    enableAllFirmware = true;
+    # not enableAllFirmware: its extras are Mac webcam, Broadcom and Xbox dongle firmware
+    enableRedistributableFirmware = true;
     # 32-bit graphics come from programs.steam in gaming.nix
     graphics.enable = true;
   };

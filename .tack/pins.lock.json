@@ -15,9 +15,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "578f740f7a010b16e39d9d65ee238b027a17df41",
-    "narHash": "sha256-9g4RHYpSFoUvbZpYFAPHGZjhkjk67ScandYE+58MiNQ=",
-    "lastModified": 1797897492,
+    "rev": "73c09620860c58b860d58d54a8cf42c46c68ce89",
+    "narHash": "sha256-5ChrMda4F+86MNZNHWlOae9v7IGnIhd7OOCuOoWnmvs=",
+    "lastModified": 1798319614,
     "public": true
   },
   "disko": {
@@ -33,12 +33,12 @@
     "type": "github",
     "owner": "thisisgm",
     "repo": "flea",
-    "rev": "04f9ebb138bfcb683d4a295a9ee6002121662a48",
-    "narHash": "sha256-fvTufpOsScrN0LMtQkY4RJ4CkojMyvMvB11uDn98tbo=",
-    "lastModified": 1797615979,
+    "rev": "a30ef4c045f45d9fee2cc8157919329b95d6ee8d",
+    "narHash": "sha256-I3bztk4s+jfkfCWYA+LsMDSC0OB6dy9weYOQbw6n/D8=",
+    "lastModified": 1798129829,
     "public": true,
-    "tag": "v0.5.2",
-    "version": "0.5.2"
+    "tag": "v0.6.1",
+    "version": "0.6.1"
   },
   "helium": {
     "type": "github",
@@ -53,9 +53,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "32072c2a0a1e947b7e3038d6922d50127850aba5",
-    "narHash": "sha256-WmdnI1mjPavnaz3t1b0GQbAES8FELY3RfesWwLmbfP8=",
-    "lastModified": 1797975575,
+    "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
+    "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
+    "lastModified": 1798296505,
     "archive": null,
     "public": true
   },
@@ -63,26 +63,26 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "cc44e0e4131edbb499c98e518dd47b2f568deddd",
-    "narHash": "sha256-Tro0agvhlE8RF8ArjAwKZEYJgXwSrPqDnwZVi/ZxOM8=",
-    "lastModified": 1797958407,
+    "rev": "729d601663ad789c4974c2f9bce679996009d370",
+    "narHash": "sha256-XtWER7wvS1fVS0Khivs7BFlhiXCjTj1GRgGqwJoTUw4=",
+    "lastModified": 1798308746,
     "public": true
   },
   "nixos-core": {
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "39094835860332893ee529b84b9e128aec5cae91",
-    "narHash": "sha256-tOHehBcRADpYrsPnTYvXP2P0vNgNcKlPsv6oatq4pJE=",
-    "lastModified": 1797654461,
+    "rev": "137a4a40c4ebdd746bf599e67a12d9f98b8d0d83",
+    "narHash": "sha256-dWdsEKaU7sfc2QZjLz3H+EwEOWsJlGquGeIqsItnMAw=",
+    "lastModified": 1798259060,
     "public": true
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-    "lastModified": 1797460341
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst?lastModified=1798133650&rev=cdaea047fcab9e534ffff5011e32872ec500665d",
+    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+    "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+    "lastModified": 1798133650
   },
   "nvf": {
     "type": "github",
@@ -97,9 +97,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
-    "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
-    "lastModified": 1797338853,
+    "rev": "7689a824420d36f24e1c1c444951486f3cbd14ef",
+    "narHash": "sha256-bdUSluiFW641w+kz+KPA7kbCQJuRvoRh4zcdx2WLr+4=",
+    "lastModified": 1798166264,
     "public": true
   }
 }
