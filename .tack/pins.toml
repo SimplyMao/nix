@@ -40,3 +40,7 @@ group = "desktop"
 url = "github:epireyn/niri-flake"
 exclude_follow = ["nixpkgs"]
 group = "desktop"
+
+[inputs.nvf]
+url = "github:NotAShelf/nvf"
+group = "desktop"

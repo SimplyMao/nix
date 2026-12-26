@@ -8,6 +8,7 @@
     "niri": "github:epireyn/niri-flake",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
+    "nvf": "github:NotAShelf/nvf",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
   "cachyos": {
@@ -82,6 +83,15 @@
     "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
     "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
     "lastModified": 1797460341
+  },
+  "nvf": {
+    "type": "github",
+    "owner": "NotAShelf",
+    "repo": "nvf",
+    "rev": "eddbe3036b445226e258c069a79312fe4635b6f6",
+    "narHash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc=",
+    "lastModified": 1798203465,
+    "public": true
   },
   "wrapper-modules": {
     "type": "github",

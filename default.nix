@@ -1,9 +1,7 @@
 {
-  revision ? null,
-  lastModified ? null,
-}:
-import ./lib/frame.nix {
-  inputs = (import ./.tack) { };
-  root = ./.;
-  build = { inherit revision lastModified; };
+  apps = import ./apps;
+
+  machines = builtins.mapAttrs (_: import ./things) {
+    mao = ./fleet/mao.nix;
+  };
 }

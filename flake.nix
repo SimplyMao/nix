@@ -1,8 +1,11 @@
 {
   outputs =
-    { self }:
-    import ./. {
-      revision = self.rev or self.dirtyRev or null;
-      inherit (self) lastModified;
+    _:
+    let
+      mao = import ./.;
+    in
+    {
+      packages.x86_64-linux = mao.apps;
+      nixosConfigurations = mao.machines;
     };
 }
