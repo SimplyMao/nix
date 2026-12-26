@@ -264,7 +264,11 @@ let
     }
   ];
 
-  text = pkgs.writeText "config.kdl" (toKdl settings);
+  # niri parses KDL v1 (`true`, not v2's `#true`); toKdl defaults to v2
+  text = pkgs.writeText "config.kdl" (toKdl (_: {
+    version = 1;
+    content = settings;
+  }));
 
   checked = pkgs.runCommand "config.kdl" { } ''
     HOME=$TMPDIR ${lib.getExe apps.niri} validate -c ${text}
