@@ -44,3 +44,16 @@ group = "desktop"
 [inputs.nvf]
 url = "github:NotAShelf/nvf"
 group = "desktop"
+
+[inputs.sunbird]
+url = "github:sunbird-tools/sunbird"
+type = "fetch"
+tag = "v{version}"
+group = "desktop"
+
+[inputs.sunbird-loader]
+url = "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+group = "desktop"

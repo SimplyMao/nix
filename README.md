@@ -29,10 +29,10 @@ things/                # what a machine can have, one file each
 ├── sound.nix          # pipewire
 ├── look.nix           # adw-gtk3, dark mode (dconf)
 ├── theme.nix          # console colours, fonts + fontconfig defaults
-├── niri.nix           # niri: its config written in Nix, checked with `niri validate`, reloaded on switch
-├── shell.nix          # Quickshell and swaybg as user services
-├── voxtype.nix        # voxtype + its daemon as a user service
-├── ly.nix, neovim.nix, helium.nix, flea.nix
+├── niri.nix           # niri: installs niri/config.kdl, checked with `niri validate`
+├── shell.nix          # Quickshell and swaybg (started by niri)
+├── voxtype.nix        # voxtype (its daemon is started by niri)
+├── ly.nix, neovim.nix, helium.nix, flea.nix, sunbird.nix
 ├── memory.nix         # zram + systemd-oomd
 ├── disk.nix           # disko layout (xfs root, vfat /boot), journald size limits
 ├── radeon.nix         # AMD GPU
@@ -44,8 +44,9 @@ apps/                  # wrapped programs, one file each: packages.x86_64-linux.
 ├── default.nix        # builds every file here; each gets pkgs, lib, inputs, theme, apps, wrap
 ├── neovim.nix         # nvf, configured in Nix
 ├── jj.nix, jjui.nix, git.nix, nh.nix, foot.nix, helium.nix, voxtype.nix, nib.nix
-└── niri.nix           # niri-unstable from niri-flake (the config is in things/niri.nix)
-theme/default.nix      # gruvbox base16 colours (niri, foot, console) and font names
+├── sunbird.nix        # Discord's Rust client (phoenix) with the Sunbird plugin loader
+└── niri.nix           # niri-unstable from niri-flake (the config is in things/niri/config.kdl)
+theme/default.nix      # gruvbox base16 colours (foot, console; niri/config.kdl repeats three) and font names
 walls/                 # wallpapers
 ```
 
@@ -122,7 +123,7 @@ For a new machine, copy the file and add it to `machines` in `default.nix`.
 
 ### Monitors
 
-The `output` entries in `things/niri.nix` are set up for my two monitors.
+The `output` entries in `things/niri/config.kdl` are set up for my two monitors.
 Change them to match yours (`niri msg outputs` lists them). niri reads its config from
 `/etc/niri/config.kdl`, so a `~/.config/niri/config.kdl` would take over: delete it if
 you have one.
@@ -130,13 +131,13 @@ you have one.
 ### Locale & keyboard
 
 `things/locale.nix` uses Europe/Stockholm with Swedish formats and keymap.
-The niri keyboard layout (`xkb`) in `things/niri.nix` is `se`.
+The niri keyboard layout (`xkb`) in `things/niri/config.kdl` is `se`.
 
 ### Wallpaper
 
 Press `Mod+W` to open the Quickshell wallpaper picker (it reads `~/nix/walls`),
 or run `qs ipc call wallpaper set /path/to/image` (or `... wallpaper random`).
-At login, the swaybg service in `things/shell.nix` shows `walls/wave.png`.
+At login, niri starts swaybg (`spawn-sh-at-startup` in `things/niri/config.kdl`) with `walls/3.png`.
 
 ## Rebuilding
 

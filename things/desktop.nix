@@ -21,18 +21,15 @@
     my.helium
     my.flea
     my.voxtype
+    my.sunbird
   ];
 
   hardware = {
-    # not enableAllFirmware: its extras are Mac webcam, Broadcom and Xbox dongle firmware
     enableRedistributableFirmware = true;
-    # 32-bit graphics come from programs.steam in gaming.nix
     graphics.enable = true;
   };
 
-  # polkit itself comes from programs.niri; soteria is the agent for it
   security.soteria.enable = true;
-  security.pam.services.ly.oo7.enable = true;
 
   services = {
     udisks2.enable = true;
@@ -42,7 +39,7 @@
     oo7.enable = true;
     gnome.gnome-keyring.enable = false;
   };
-  xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7";
+  xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
 
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
@@ -50,8 +47,8 @@
   environment.systemPackages = [
     pkgs.gpu-screen-recorder-ui
     pkgs.wl-clipboard-rs
-    pkgs.playerctl
     pkgs.brightnessctl
+    pkgs.playerctl
     pkgs.mpv
     pkgs.imv
   ];

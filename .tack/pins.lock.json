@@ -9,15 +9,17 @@
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "nvf": "github:NotAShelf/nvf",
+    "sunbird": "github:sunbird-tools/sunbird",
+    "sunbird-loader": "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
   "cachyos": {
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "73c09620860c58b860d58d54a8cf42c46c68ce89",
-    "narHash": "sha256-5ChrMda4F+86MNZNHWlOae9v7IGnIhd7OOCuOoWnmvs=",
-    "lastModified": 1798319614,
+    "rev": "70b9fba33d2b6446b918d7ab49fc9c748b35fe82",
+    "narHash": "sha256-oRdLu0J+bz+bytVEUG1LSQCrTkI2ZQS4WBWwRWr57ok=",
+    "lastModified": 1798507521,
     "public": true
   },
   "disko": {
@@ -53,9 +55,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
-    "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
-    "lastModified": 1798296505,
+    "rev": "7af349f0ee1704357604840715a042448f4969ed",
+    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
+    "lastModified": 1798405490,
     "archive": null,
     "public": true
   },
@@ -63,9 +65,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "729d601663ad789c4974c2f9bce679996009d370",
-    "narHash": "sha256-XtWER7wvS1fVS0Khivs7BFlhiXCjTj1GRgGqwJoTUw4=",
-    "lastModified": 1798308746,
+    "rev": "10122c0b4f2afefa0f9c3441556a258ef768d427",
+    "narHash": "sha256-qs+7mPL0hOX/iZ9q0iaDTRpHzB/lk4ka3ARPzp3NSq8=",
+    "lastModified": 1798542010,
     "public": true
   },
   "nixos-core": {
@@ -79,19 +81,42 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst?lastModified=1798133650&rev=cdaea047fcab9e534ffff5011e32872ec500665d",
-    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
-    "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
-    "lastModified": 1798133650
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1153835.c4761e97a7a1/nixexprs.tar.zst?lastModified=1798465808&rev=c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-R8a1KR9nCLLKNBob20JM3KihzL5r6rT0UgBOqxfIKhw=",
+    "lastModified": 1798465808
   },
   "nvf": {
     "type": "github",
     "owner": "NotAShelf",
     "repo": "nvf",
-    "rev": "eddbe3036b445226e258c069a79312fe4635b6f6",
-    "narHash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc=",
-    "lastModified": 1798203465,
+    "rev": "9eaf345dcd2cea0cdc7d56112d145e84427e7ac6",
+    "narHash": "sha256-ymuXf17TIk0b+JUAj6qxiD42R4ledBO60tS54ZoxWz8=",
+    "lastModified": 1798392053,
     "public": true
+  },
+  "sunbird": {
+    "type": "github",
+    "owner": "sunbird-tools",
+    "repo": "sunbird",
+    "rev": "c0b1d4a347e6b274fd7d924aa92c56f9d32b1bce",
+    "narHash": "sha256-hzF310Ysu4auINJv+68RFplwumVR220EczEsu9dANf4=",
+    "lastModified": 1798405084,
+    "archive": {
+      "hash": "sha256-gv60JBJSUVTj++WVmBUAhhmrh/s+NW3WZH41TRZWa5c=",
+      "outHash": "sha256-3gPQOhU0+Bs+u/gib7CwM2CIdWFV4rcQwdnc1sUVbS0="
+    },
+    "public": true,
+    "tag": "v0.8.9",
+    "version": "0.8.9"
+  },
+  "sunbird-loader": {
+    "type": "fixed",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.9/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-7JMmIqLXg+aDLxL01EVzPnSThuEs4goZ4Kyfdvgeswc=",
+    "unpack": "file",
+    "tag": "v0.8.9",
+    "version": "0.8.9"
   },
   "wrapper-modules": {
     "type": "github",
