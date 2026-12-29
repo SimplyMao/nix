@@ -31,7 +31,6 @@ things/                # what a machine can have, one file each
 ├── theme.nix          # console colours, fonts + fontconfig defaults
 ├── niri.nix           # niri: installs niri/config.kdl, checked with `niri validate`
 ├── shell.nix          # Quickshell and swaybg (started by niri)
-├── voxtype.nix        # voxtype (its daemon is started by niri)
 ├── ly.nix, neovim.nix, helium.nix, flea.nix, sunbird.nix
 ├── memory.nix         # zram + systemd-oomd
 ├── disk.nix           # disko layout (xfs root, vfat /boot), journald size limits

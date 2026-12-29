@@ -20,7 +20,6 @@
     my.neovim
     my.helium
     my.flea
-    my.voxtype
     my.sunbird
   ];
 
@@ -46,6 +45,7 @@
 
   environment.systemPackages = [
     pkgs.gpu-screen-recorder-ui
+    pkgs.xwayland-satellite
     pkgs.wl-clipboard-rs
     pkgs.brightnessctl
     pkgs.playerctl

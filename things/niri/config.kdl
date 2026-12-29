@@ -34,7 +34,7 @@ output "DP-1" {
 output "HDMI-A-1" {
     mode "1920x1080@60"
     scale 1
-    transform "normal"
+    transform "90"
     position x=0 y=0
 }
 
@@ -45,12 +45,9 @@ hotkey-overlay {
 screenshot-path "~/Downloads/Screenshot %Y-%m-%d %H-%M-%S.png"
 workspace "1"
 
-// packages come from shell.nix and voxtype.nix
 spawn-at-startup "qs"
-spawn-at-startup "voxtype" "daemon"
-spawn-sh-at-startup "exec swaybg -i ~/nix/walls/3.png"
+spawn-at-startup "swaybg" "-i" "/home/mao/nix/walls/5.png" "--mode" "fill"
 
-// colours are base0E, base02 and base08 from theme/default.nix
 layout {
     focus-ring {
         width 1
@@ -119,12 +116,6 @@ window-rule {
 }
 
 binds {
-    // hold to dictate
-    Control_R {
-        press { spawn "voxtype" "record" "start"; }
-        release { spawn "voxtype" "record" "stop"; }
-    }
-
     Mod+Space { spawn "qs" "ipc" "call" "menu" "toggle"; }
     Mod+Return { spawn "foot"; }
     Mod+Y { spawn "foot" "nvim"; }
