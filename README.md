@@ -104,7 +104,7 @@ Never `sbctl sign` the kernel or bootloader; they must stay CachyOS-signed.
 ### Username
 
 Your user is `things/mao.nix` (`users.users.mao`). Your name and email for commits are
-in `apps/jj.nix`.
+in `apps/git.nix`; jj uses the same ones.
 
 ### Hostname
 

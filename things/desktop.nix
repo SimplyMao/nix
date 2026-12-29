@@ -45,6 +45,7 @@
 
   environment.systemPackages = [
     pkgs.gpu-screen-recorder-ui
+    pkgs.gnome-control-center
     pkgs.xwayland-satellite
     pkgs.wl-clipboard-rs
     pkgs.brightnessctl

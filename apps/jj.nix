@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  apps,
+  ...
+}:
 let
   log = [
     "log"
@@ -11,10 +16,7 @@ let
   ];
 
   settings = {
-    user = {
-      name = "SimplyMao";
-      email = "maoirymden@proton.me";
-    };
+    inherit (apps.git) user;
     aliases.l = log;
     ui = {
       default-command = log;

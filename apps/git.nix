@@ -1,6 +1,16 @@
 { pkgs, inputs, ... }:
+let
+  user = {
+    name = "SimplyMao";
+    email = "maoirymden@proton.me";
+  };
+in
 inputs.wrapper-modules.wrappers.git.wrap {
   inherit pkgs;
   package = pkgs.gitFull;
-  settings.credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
+  settings = {
+    inherit user;
+    credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
+  };
+  passthru = { inherit user; };
 }
