@@ -116,7 +116,7 @@ layer-rule {
 }
 
 animations {
-    slowdown 0.6
+    slowdown 0.7
 }
 
 window-rule {
