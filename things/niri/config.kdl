@@ -36,6 +36,16 @@ output "HDMI-A-1" {
     scale 1
     transform "90"
     position x=0 y=0
+    layout {
+        default-column-width {
+            proportion 1.0
+        }
+    }
+}
+
+cursor {
+    hide-when-typing
+    hide-after-inactive-ms 5000
 }
 
 prefer-no-csd
@@ -49,6 +59,7 @@ spawn-at-startup "qs"
 spawn-at-startup "swaybg" "-i" "/home/mao/nix/walls/5.png" "--mode" "fill"
 
 layout {
+    background-color "transparent"
     focus-ring {
         width 1
         active-color "#e089a1"
@@ -93,6 +104,17 @@ blur {
     saturation 1.5
 }
 
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
 animations {
     slowdown 0.6
 }
@@ -115,19 +137,69 @@ window-rule {
     block-out-from "screen-capture"
 }
 
+window-rule {
+    match title="(?i)^picture.in.picture$"
+    open-floating true
+    default-column-width {
+        fixed 640
+    }
+    default-window-height {
+        fixed 360
+    }
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+
+window-rule {
+    match is-window-cast-target=true
+    focus-ring {
+        off
+    }
+    border {
+        on
+        width 3
+        active-color "#fb4934"
+        inactive-color "#9d0006"
+    }
+    tab-indicator {
+        active-color "#fb4934"
+        inactive-color "#9d0006"
+    }
+}
+
+recent-windows {
+    highlight {
+        active-color "#e089a1"
+        urgent-color "#fb4934"
+        corner-radius 15
+    }
+    binds {
+        Mod+Tab { next-window; }
+        Mod+Shift+Tab { previous-window; }
+        Alt+Tab { next-window filter="app-id"; }
+        Alt+Shift+Tab { previous-window filter="app-id"; }
+    }
+}
+
 binds {
     Mod+Space { spawn "qs" "ipc" "call" "menu" "toggle"; }
     Mod+Return { spawn "foot"; }
+    Mod+Q { spawn "foot"; }
     Mod+Y { spawn "foot" "nvim"; }
     Mod+E { spawn "flea"; }
     Mod+B { spawn "helium"; }
     Mod+S { screenshot show-pointer=false; }
+    Mod+Alt+S { screenshot-window; }
+    Mod+P { set-dynamic-cast-window; }
+    Mod+Alt+P { set-dynamic-cast-monitor; }
+    Mod+Shift+P { clear-dynamic-cast-target; }
 
     Mod {
         release { toggle-overview; }
     } 
-    Mod+Alt+S { show-hotkey-overlay; }
+    Mod+Shift+S { show-hotkey-overlay; }
     Mod+D repeat=false { close-window; }
+    Mod+Shift+0 { power-off-monitors; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     Mod+H { focus-column-or-monitor-left; }
     Mod+L { focus-column-or-monitor-right; }
@@ -165,6 +237,7 @@ binds {
     Mod+F { maximize-column; }
     Mod+Alt+F { fullscreen-window; }
     Mod+Shift+F { maximize-window-to-edges; }
+    Mod+Ctrl+F { toggle-windowed-fullscreen; }
     Mod+G { expand-column-to-available-width; }
 
     Mod+C { center-column; }
@@ -196,6 +269,11 @@ binds {
     Mod+Alt+8 { move-column-to-workspace 8; }
     Mod+Alt+9 { move-column-to-workspace 9; }
 
+    Mod+Ctrl+J { move-column-to-new-workspace-below; }
+    Mod+Ctrl+K { move-column-to-new-workspace-above; }
+    Mod+Ctrl+H { move-workspace-to-monitor-left; }
+    Mod+Ctrl+L { move-workspace-to-monitor-right; }
+
     AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
     AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
     AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
@@ -205,7 +283,4 @@ binds {
     AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
     AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
     AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
-
-    MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 }

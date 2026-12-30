@@ -43,12 +43,12 @@
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
 
+  programs.gpu-screen-recorder.ui.enable = true;
+
   environment.systemPackages = [
-    pkgs.gpu-screen-recorder-ui
     pkgs.gnome-control-center
     pkgs.xwayland-satellite
     pkgs.wl-clipboard-rs
-    pkgs.brightnessctl
     pkgs.playerctl
     pkgs.mpv
     pkgs.imv
