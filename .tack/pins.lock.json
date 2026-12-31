@@ -17,18 +17,18 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "e3bfbe50d716a7ed658d08225506be32df01a9d9",
-    "narHash": "sha256-IaguZMRPHfIkNPBiPjqYcJExHly2I5rM6LPM+hXiFew=",
-    "lastModified": 1798585263,
+    "rev": "46a3c95a99f9133876b98b265bfe65a63afdbf4d",
+    "narHash": "sha256-PZmF6FQkEyTeTAyeYvwscWH1UxgyTZv39wgP8ZgiYMg=",
+    "lastModified": 1798672928,
     "public": true
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
-    "lastModified": 1797949780,
+    "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
+    "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
+    "lastModified": 1798698284,
     "public": true
   },
   "flea": {
@@ -55,9 +55,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "d92048f6f03740c2799939cc95114b5fd14f957e",
-    "narHash": "sha256-mwVRHVOiDlRDLqoepx+9XtePuZvwJ/v2TBISPu3vrx0=",
-    "lastModified": 1798656675,
+    "rev": "2ac5daefea27ab31eb235512003aceea89569120",
+    "narHash": "sha256-+6BpC8kq2z7wsF7Irm2ayj+glJUi8Mkc5jI4VZ6Zqv0=",
+    "lastModified": 1798684182,
     "archive": null,
     "public": true
   },
@@ -65,9 +65,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "0c99177dc9afaf22caad200af619dfc95f0eccf0",
-    "narHash": "sha256-MnJj0EM6jFeeqtBiXdl4e+W1PL3iuvcKCgUfQntmpIY=",
-    "lastModified": 1798646328,
+    "rev": "9d6aaee94afac8cff2ed61c1696a0c7dfa47ee8c",
+    "narHash": "sha256-07pa2vqDVq9VHvvN5iN5K4nupw5okQzNCty44DquZlo=",
+    "lastModified": 1798713980,
     "public": true
   },
   "nixos-core": {
@@ -99,32 +99,32 @@
     "type": "github",
     "owner": "sunbird-tools",
     "repo": "sunbird",
-    "rev": "c0b1d4a347e6b274fd7d924aa92c56f9d32b1bce",
-    "narHash": "sha256-hzF310Ysu4auINJv+68RFplwumVR220EczEsu9dANf4=",
-    "lastModified": 1798405084,
+    "rev": "b0b1c56af6d7c29420aead0377376f0e408c689f",
+    "narHash": "sha256-s3Xy4MOJqQpJt7TCHNst+1P9AyUBNi1Vy/xk5k1nIKE=",
+    "lastModified": 1798680932,
     "archive": {
-      "hash": "sha256-gv60JBJSUVTj++WVmBUAhhmrh/s+NW3WZH41TRZWa5c=",
-      "outHash": "sha256-3gPQOhU0+Bs+u/gib7CwM2CIdWFV4rcQwdnc1sUVbS0="
+      "hash": "sha256-00+PMUtzqJqRwxHoLsiPo+RhFwpN6FL21aLuwnR+Tcc=",
+      "outHash": "sha256-o7ASbvwXEcdAFC4mpAcVonjV3zU/8RH/45kj5v3AQrs="
     },
     "public": true,
-    "tag": "v0.8.9",
-    "version": "0.8.9"
+    "tag": "v0.9.0",
+    "version": "0.9.0"
   },
   "sunbird-loader": {
     "type": "fixed",
-    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.9/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-7JMmIqLXg+aDLxL01EVzPnSThuEs4goZ4Kyfdvgeswc=",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.9.0/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-Z8zySXKLIIvU+FtXBbRO7EF5gGkXdnbZAnjcdCn6F6A=",
     "unpack": "file",
-    "tag": "v0.8.9",
-    "version": "0.8.9"
+    "tag": "v0.9.0",
+    "version": "0.9.0"
   },
   "wrapper-modules": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "52f7306ec864dfeb02dca39821d32782b1b37e52",
-    "narHash": "sha256-71bcInF+NSMiYNkYzPLQd66cz1x9EptTAPALkskjSLA=",
-    "lastModified": 1798603320,
+    "rev": "8bc916c2bda85649f10ea5eb27b718bd44b6f736",
+    "narHash": "sha256-iQcUYsNuF3mT8VbXNl1j4ZkbWvcxYzHEzHy0FPS07rU=",
+    "lastModified": 1798693279,
     "public": true
   }
 }

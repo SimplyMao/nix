@@ -31,12 +31,13 @@
   security.soteria.enable = true;
 
   services = {
-    udisks2.enable = true;
-    gvfs.enable = true;
-    fwupd.enable = true;
-    speechd.enable = false;
-    oo7.enable = true;
     gnome.gnome-keyring.enable = false;
+    tailscale.enable = true;
+    speechd.enable = false;
+    udisks2.enable = true;
+    fwupd.enable = true;
+    gvfs.enable = true;
+    oo7.enable = true;
   };
   xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
 

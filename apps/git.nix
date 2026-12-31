@@ -11,6 +11,7 @@ inputs.wrapper-modules.wrappers.git.wrap {
   settings = {
     inherit user;
     credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
+    url."git@github.com:simplymao/".insteadOf = "https://github.com/simplymao/";
   };
   passthru = { inherit user; };
 }
