@@ -44,6 +44,8 @@ output "HDMI-A-1" {
 }
 
 cursor {
+    xcursor-theme "phinger-cursors-dark"
+    xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 5000
 }
@@ -116,7 +118,92 @@ layer-rule {
 }
 
 animations {
-    slowdown 0.7
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=360 epsilon=0.0001
+    }
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=360 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=600 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=600 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=1.0 stiffness=600 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 420
+        curve "linear"
+        custom-shader r"
+float tk_spring(float t, float settle) {
+    float x = 6.64 * t / settle;
+    return 1.0 - (1.0 + x) * exp(-x);
+}
+// o: the point to grow out of, in window geometry coordinates
+vec4 tk_morph(vec3 coords_geo, vec3 size_geo, vec2 o, float px, float py, float fade) {
+    vec2 size = size_geo.xy;
+    vec2 p = vec2(px, py);
+    float seed = min(1.0, 48.0 / max(size.x, size.y));
+    vec2 lo = mix(vec2(o.x - 0.5 * seed, o.y), vec2(0.0), p);
+    vec2 hi = mix(vec2(o.x + 0.5 * seed, o.y + seed), vec2(1.0), p);
+    vec2 b = hi - lo;
+    float s = max(b.x, b.y);
+    vec2 sc = sqrt(s * b);
+    float r = min(14.0 * (1.0 - min(px, py)), 0.5 * min(b.x * size.x, b.y * size.y));
+    vec2 q = abs(coords_geo.xy - 0.5 * (lo + hi)) * size - 0.5 * b * size + vec2(r);
+    float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+    float mask = clamp(0.5 - dist, 0.0, 1.0);
+    vec2 at = lo + (b - sc) * clamp(o, 0.0, 1.0);
+    vec3 tex = niri_geo_to_tex * vec3((coords_geo.xy - at) / sc, 1.0);
+    return texture2D(niri_tex, tex.st) * mask * clamp(2.0 * max(px, py), 0.0, 1.0) * fade;
+}
+vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+    float t = niri_clamped_progress * 420.0;
+    // DP-1: top middle of the screen, 2560 physical pixels wide.
+    // HDMI-A-1 (scale 1, rotated): top middle of the window.
+    vec2 o = vec2(0.5, 0.0);
+    if (niri_scale > 1.1)
+        o = coords_geo.xy + (vec2(1280.0, 0.0) - gl_FragCoord.xy) / (niri_scale * size_geo.xy);
+    return tk_morph(coords_geo, size_geo, o, tk_spring(t, 300.0), tk_spring(t, 180.0), min(1.0, t / 120.0));
+}
+"
+    }
+    window-close {
+        duration-ms 280
+        curve "linear"
+        custom-shader r"
+float tk_spring(float t, float settle) {
+    float x = 6.64 * t / settle;
+    return 1.0 - (1.0 + x) * exp(-x);
+}
+// o: the point to grow out of, in window geometry coordinates
+vec4 tk_morph(vec3 coords_geo, vec3 size_geo, vec2 o, float px, float py, float fade) {
+    vec2 size = size_geo.xy;
+    vec2 p = vec2(px, py);
+    float seed = min(1.0, 48.0 / max(size.x, size.y));
+    vec2 lo = mix(vec2(o.x - 0.5 * seed, o.y), vec2(0.0), p);
+    vec2 hi = mix(vec2(o.x + 0.5 * seed, o.y + seed), vec2(1.0), p);
+    vec2 b = hi - lo;
+    float s = max(b.x, b.y);
+    vec2 sc = sqrt(s * b);
+    float r = min(14.0 * (1.0 - min(px, py)), 0.5 * min(b.x * size.x, b.y * size.y));
+    vec2 q = abs(coords_geo.xy - 0.5 * (lo + hi)) * size - 0.5 * b * size + vec2(r);
+    float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+    float mask = clamp(0.5 - dist, 0.0, 1.0);
+    vec2 at = lo + (b - sc) * clamp(o, 0.0, 1.0);
+    vec3 tex = niri_geo_to_tex * vec3((coords_geo.xy - at) / sc, 1.0);
+    return texture2D(niri_tex, tex.st) * mask * clamp(2.0 * max(px, py), 0.0, 1.0) * fade;
+}
+vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+    float t = niri_clamped_progress * 280.0;
+    // The close shader covers the whole screen, so this is its top middle.
+    vec2 o = (niri_input_to_geo * vec3(0.5, 0.0, 1.0)).xy;
+    return tk_morph(coords_geo, size_geo, o, 1.0 - tk_spring(t, 132.0), 1.0 - tk_spring(t, 220.0), 1.0);
+}
+"
+    }
 }
 
 window-rule {

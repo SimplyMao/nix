@@ -1,13 +1,16 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.adw-gtk3 ];
+  environment.systemPackages = [
+    pkgs.adw-gtk3
+    pkgs.phinger-cursors
+  ];
 
-  # dconf itself is enabled by programs.niri
   programs.dconf.profiles.user.databases = [
     {
       settings."org/gnome/desktop/interface" = {
         gtk-theme = "adw-gtk3-dark";
         color-scheme = "prefer-dark";
+        cursor-theme = "phinger-cursors-dark";
       };
     }
   ];
